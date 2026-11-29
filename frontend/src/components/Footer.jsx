@@ -38,6 +38,7 @@ function Footer() {
                         <Link to="/">Início</Link>
                         <Link to="/servicos">Serviços</Link>
                         <Link to="/sobre">Sobre o projeto</Link>
+                        <Link to="/seus-direitos">Seus direitos</Link>
                         <Link to="/sugerir">
                             Sugerir estabelecimento
                         </Link>

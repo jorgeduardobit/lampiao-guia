@@ -166,3 +166,26 @@
     outline: 3px solid var(--cor-vermelho);
     outline-offset: 3px;
 }
+
+/* Orientações sobre direitos */
+
+.formulario-avaliacao-direitos {
+    padding: 18px 20px;
+    background-color: #FFF8EB;
+    border-left: 4px solid var(--cor-vermelho);
+    border-radius: 0 8px 8px 0;
+}
+
+.formulario-avaliacao-direitos p {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.formulario-avaliacao-direitos a {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-underline-offset: 4px;
+}

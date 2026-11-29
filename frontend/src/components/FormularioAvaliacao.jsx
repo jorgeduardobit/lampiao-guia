@@ -150,6 +150,21 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
                         }
                     />
                 </div>
+                
+                <div className="formulario-avaliacao-direitos">
+                     <p>
+                        Sofreu ou presenciou discriminação?
+                        Conheça os canais oficiais de ajuda.
+                    </p>
+
+                    <Link
+                        to="/seus-direitos"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Saiba onde buscar ajuda ↗
+                    </Link>
+                </div>
 
                 {erro && <p role="alert">{erro}</p>}
                 {sucesso && <p role="status">{sucesso}</p>}
