@@ -13,6 +13,7 @@ import Servicos from './pages/Servicos';
 import Sobre from './pages/Sobre';
 import Footer from './components/Footer';
 import SeusDireitos from './pages/SeusDireitos';
+import ScrollToTop from './components/ScrollToTop';
 
 function PaginaProvisoria({ titulo }) {
     return (
@@ -50,6 +51,8 @@ function App() {
 
     return (
         <>
+            <ScrollToTop />
+
             <Header
                 escuro
                 usuario={usuario}
