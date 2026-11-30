@@ -1,105 +1,360 @@
 
+/* ========================================
+   RELATOS DA COMUNIDADE
+   ======================================== */
+
 .lista-avaliacoes {
-    margin-top: 40px;
+    margin-top: 42px;
+}
+
+.lista-avaliacoes-titulo {
+    margin-bottom: 26px;
 }
 
 .lista-avaliacoes h2 {
-    margin-bottom: 24px;
+    margin: 0 0 10px;
+    color: var(--cor-texto);
     font-family: var(--fonte-titulo);
-    font-size: 1.7rem;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
     font-weight: 400;
 }
 
-.lista-avaliacoes-item {
-    padding: 24px 0;
-    border-bottom: 1px solid var(--cor-borda);
+.lista-avaliacoes-titulo > p {
+    margin: 0;
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
+
+/* ========================================
+   CARTÕES DOS RELATOS
+   ======================================== */
+
+.lista-avaliacoes-cartoes {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.lista-avaliacoes-item {
+    min-width: 0;
+    padding: 25px 27px;
+
+    background-color: #FFF8EB;
+    border: 1px solid #9D8266;
+    border-radius: 10px;
+
+    box-shadow: 3px 3px 0 #6B4A2F;
+}
+
+/* ========================================
+   AUTOR E DATA
+   ======================================== */
 
 .lista-avaliacoes-cabecalho {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 14px;
+}
+
+.lista-avaliacoes-autor {
+    display: flex;
+    align-items: center;
     gap: 12px;
-    font-family: var(--fonte-texto);
+    min-width: 0;
+}
+
+.lista-avaliacoes-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: #E8D9B8;
+    border: 1px solid var(--cor-borda);
+    border-radius: 50%;
+
+    color: var(--cor-vermelho);
+    font-family: Georgia, serif;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.lista-avaliacoes-identificacao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.lista-avaliacoes-identificacao strong {
+    color: var(--cor-texto);
+    font-family: var(--fonte-destaque);
+    font-size: 0.95rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.avaliacao-indicador-propria {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.72rem;
+    font-weight: 600;
 }
 
 .lista-avaliacoes-cabecalho time {
+    padding-top: 6px;
+
     color: var(--cor-borda);
-    font-size: 0.85rem;
+    font-family: var(--fonte-texto);
+    font-size: 0.8rem;
+    white-space: nowrap;
 }
+
+/* ========================================
+   ESTRELAS E NOTA
+   ======================================== */
 
 .lista-avaliacoes-nota {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-top: 12px;
+
+    margin-top: 21px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #E0CFB5;
 }
 
-.lista-avaliacoes-nota span {
+.lista-avaliacoes-estrelas {
     color: var(--cor-ambar);
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     letter-spacing: 2px;
+    line-height: 1;
 }
 
 .lista-avaliacoes-nota strong {
+    color: var(--cor-texto);
     font-family: var(--fonte-destaque);
+    font-size: 0.97rem;
+    font-weight: 700;
 }
 
-.lista-avaliacoes-item p {
-    margin-top: 14px;
+.lista-avaliacoes-nota small {
+    color: var(--cor-borda);
+    font-size: 0.78rem;
+    font-weight: 400;
+}
+
+/* ========================================
+   TEXTO DO RELATO
+   ======================================== */
+
+.lista-avaliacoes-comentario {
+    margin: 20px 0 0;
+
+    color: var(--cor-texto);
     font-family: var(--fonte-texto);
-    line-height: 1.7;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.85;
+
+    white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-.lista-avaliacoes-excluir {
-    margin-top: 16px;
-    padding: 10px 16px;
 
-    background: transparent;
-    color: var(--cor-vermelho);
+/* ========================================
+   BOTÕES DE AÇÃO
+   ======================================== */
 
-    border: 1px solid var(--cor-vermelho);
-    border-radius: 8px;
+.lista-avaliacoes-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 
-    font-family: var(--fonte-destaque);
-    font-weight: 600;
-    cursor: pointer;
+    margin-top: 24px;
 }
 
-.lista-avaliacoes-excluir:hover {
+.lista-avaliacoes .lista-avaliacoes-editar,
+.lista-avaliacoes .lista-avaliacoes-excluir {
+    margin: 0;
+    padding: 10px 16px;
+
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.lista-avaliacoes .lista-avaliacoes-editar {
+    background-color: var(--cor-ambar);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.lista-avaliacoes .lista-avaliacoes-editar:hover {
+    background-color: #F5C443;
+}
+
+.lista-avaliacoes .lista-avaliacoes-excluir {
+    background: transparent;
+    color: var(--cor-vermelho);
+    border: 1px solid var(--cor-vermelho);
+}
+
+.lista-avaliacoes .lista-avaliacoes-excluir:hover {
     background-color: var(--cor-vermelho);
     color: #FFF8EB;
 }
 
-.lista-avaliacoes-excluir:disabled {
+.lista-avaliacoes .lista-avaliacoes-excluir:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.lista-avaliacoes-editar {
-    margin-top: 16px;
-    margin-right: 12px;
-    padding: 10px 16px;
+/* ========================================
+   EDITOR DENTRO DO CARTÃO
+   ======================================== */
 
-    background-color: var(--cor-ambar);
-    color: var(--cor-texto);
+.lista-avaliacoes-item .editor-avaliacao {
+    margin-top: 24px;
+    padding: 22px;
 
-    border: 1px solid var(--cor-ambar);
+    background-color: #E8D9B8;
+    border: 1px solid #BCA687;
     border-radius: 8px;
-
-    font-family: var(--fonte-destaque);
-    font-weight: 600;
-    cursor: pointer;
 }
 
-.lista-avaliacoes-editar:hover {
-    filter: brightness(0.95);
+.lista-avaliacoes-item .editor-avaliacao h3 {
+    font-size: 1.35rem;
 }
 
-.avaliacao-indicador-propria {
+/* ========================================
+   ESTADOS VAZIO E ERRO
+   ======================================== */
+
+.lista-avaliacoes-estado {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 28px;
+
+    background-color: #FFF8EB;
+    border: 1px solid #C8B69D;
+    border-radius: 10px;
+}
+
+.lista-avaliacoes-estado-simbolo {
+    flex-shrink: 0;
+
+    color: var(--cor-ambar);
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.lista-avaliacoes-estado h3 {
+    margin: 0 0 8px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.lista-avaliacoes-estado p {
+    margin: 0;
+
     color: var(--cor-borda);
     font-family: var(--fonte-texto);
-    font-size: 0.8rem;
-    font-weight: 400;
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.lista-avaliacoes-mensagem,
+.lista-avaliacoes-erro {
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+.lista-avaliacoes-erro {
+    color: var(--cor-vermelho);
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 600px) {
+    .lista-avaliacoes-cartoes {
+        gap: 18px;
+    }
+
+    .lista-avaliacoes-item {
+        padding: 22px 18px;
+        box-shadow: 2px 2px 0 #6B4A2F;
+    }
+
+    .lista-avaliacoes-cabecalho {
+        gap: 8px;
+    }
+
+    .lista-avaliacoes-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 1.3rem;
+    }
+
+    .lista-avaliacoes-estrelas {
+        font-size: 1.35rem;
+        letter-spacing: 1px;
+    }
+
+    .lista-avaliacoes-comentario {
+        font-size: 0.95rem;
+        line-height: 1.75;
+    }
+
+    .lista-avaliacoes-estado {
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .lista-avaliacoes-item .editor-avaliacao {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 390px) {
+    .lista-avaliacoes-acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .lista-avaliacoes .lista-avaliacoes-editar,
+    .lista-avaliacoes .lista-avaliacoes-excluir {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lista-avaliacoes .lista-avaliacoes-editar,
+    .lista-avaliacoes .lista-avaliacoes-excluir {
+        transition: none;
+    }
 }

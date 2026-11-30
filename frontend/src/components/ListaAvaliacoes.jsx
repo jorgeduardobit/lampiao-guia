@@ -5,7 +5,6 @@ import EditorAvaliacao from './EditorAvaliacao';
 import './ListaAvaliacoes.css';
 
 function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
-
     const [avaliacoes, setAvaliacoes] = useState([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState('');
@@ -38,11 +37,15 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
                 return resposta.json();
             })
             .then((dados) => {
-                setAvaliacoes(dados);
+                if (!controller.signal.aborted) {
+                    setAvaliacoes(dados);
+                }
             })
             .catch((falha) => {
                 if (falha.name !== 'AbortError') {
-                    setErro('Não foi possível carregar os relatos.');
+                    setErro(
+                        'Não conseguimos carregar os relatos agora.'
+                    );
                 }
             })
             .finally(() => {
@@ -56,7 +59,6 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
     }, [servicoId, usuario?.token]);
 
     async function excluirAvaliacao(avaliacaoId) {
-
         const confirmou = window.confirm(
             'Tem certeza de que deseja excluir sua avaliação?'
         );
@@ -121,123 +123,209 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
             avaliacao.notaAtencaoResolucao
         ];
 
-        return notas.reduce(
+        const soma = notas.reduce(
             (total, nota) => total + nota,
             0
-        ) / notas.length;
+        );
+
+        return soma / notas.length;
     }
 
     return (
         <section className="lista-avaliacoes">
-            <h2>Relatos da comunidade</h2>
+            <div className="lista-avaliacoes-titulo">
+                <h2>Relatos da comunidade</h2>
+
+                <p>
+                    Experiências compartilhadas por quem
+                    conhece este estabelecimento.
+                </p>
+            </div>
 
             {erroExclusao && (
-                <p role="alert">{erroExclusao}</p>
+                <p
+                    role="alert"
+                    className="lista-avaliacoes-erro"
+                >
+                    {erroExclusao}
+                </p>
             )}
 
             {carregando && (
-                <p>Carregando relatos...</p>
+                <p className="lista-avaliacoes-mensagem">
+                    Carregando relatos...
+                </p>
             )}
 
             {erro && (
-                <p role="alert">{erro}</p>
+                <div
+                    className="lista-avaliacoes-estado"
+                    role="alert"
+                >
+                    <span
+                        className="lista-avaliacoes-estado-simbolo"
+                        aria-hidden="true"
+                    >
+                        ✳
+                    </span>
+
+                    <div>
+                        <h3>Não foi possível carregar os relatos</h3>
+                        <p>
+                            Tente atualizar a página em instantes.
+                        </p>
+                    </div>
+                </div>
             )}
 
             {!carregando && !erro && avaliacoes.length === 0 && (
-                <p>Ainda não há relatos publicados.</p>
+                <div className="lista-avaliacoes-estado">
+                    <span
+                        className="lista-avaliacoes-estado-simbolo"
+                        aria-hidden="true"
+                    >
+                        ✳
+                    </span>
+
+                    <div>
+                        <h3>Nenhum relato publicado até agora</h3>
+
+                        <p>
+                            Quando alguém compartilhar sua experiência,
+                            ela aparecerá aqui.
+                        </p>
+                    </div>
+                </div>
             )}
 
-            {!carregando && !erro && avaliacoes.map((avaliacao) => {
+            {!carregando && !erro && avaliacoes.length > 0 && (
+                <div className="lista-avaliacoes-cartoes">
+                    {avaliacoes.map((avaliacao) => {
+                        const media = calcularMedia(avaliacao);
+                        const estrelas = Math.round(media);
 
-                const media = calcularMedia(avaliacao);
-                const estrelas = Math.round(media);
+                        const ehAutor =
+                            Boolean(usuario?.token) &&
+                            avaliacao.minhaAvaliacao === true;
 
-                const ehAutor =
-                    Boolean(usuario?.token) &&
-                    avaliacao.minhaAvaliacao === true;
+                        return (
+                            <article
+                                className="lista-avaliacoes-item"
+                                key={avaliacao.id}
+                            >
+                                <div className="lista-avaliacoes-cabecalho">
 
-                return (
-                    <article
-                        className="lista-avaliacoes-item"
-                        key={avaliacao.id}
-                    >
-                        <div className="lista-avaliacoes-cabecalho">
-                            <strong>
-                                {avaliacao.nomeAutor}
-                                {ehAutor && (
-                                    <span className="avaliacao-indicador-propria">
-                                        {' '}(sua avaliação)
+                                    <div className="lista-avaliacoes-autor">
+                                        <span
+                                            className="lista-avaliacoes-avatar"
+                                            aria-hidden="true"
+                                        >
+                                            {avaliacao.anonima
+                                                ? '✳'
+                                                : '✦'}
+                                        </span>
+
+                                        <div className="lista-avaliacoes-identificacao">
+                                            <strong>
+                                                {avaliacao.nomeAutor ||
+                                                    'Pessoa anônima'}
+                                            </strong>
+
+                                            {ehAutor && (
+                                                <span className="avaliacao-indicador-propria">
+                                                    Sua avaliação
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {avaliacao.dataAvaliacao && (
+                                        <time
+                                            dateTime={avaliacao.dataAvaliacao}
+                                        >
+                                            {new Date(
+                                                avaliacao.dataAvaliacao
+                                            ).toLocaleDateString('pt-BR')}
+                                        </time>
+                                    )}
+
+                                </div>
+
+                                <div className="lista-avaliacoes-nota">
+                                    <span
+                                        className="lista-avaliacoes-estrelas"
+                                        aria-hidden="true"
+                                    >
+                                        {'★'.repeat(estrelas)}
+                                        {'☆'.repeat(5 - estrelas)}
                                     </span>
+
+                                    <strong>
+                                        {media.toFixed(1).replace('.', ',')}
+                                        <small> / 5</small>
+                                    </strong>
+                                </div>
+
+                                {avaliacao.comentario?.trim() && (
+                                    <p className="lista-avaliacoes-comentario">
+                                        {avaliacao.comentario}
+                                    </p>
                                 )}
-                            </strong>
 
-                            {avaliacao.dataAvaliacao && (
-                                <time dateTime={avaliacao.dataAvaliacao}>
-                                    {new Date(
-                                        avaliacao.dataAvaliacao
-                                    ).toLocaleDateString('pt-BR')}
-                                </time>
-                            )}
-                        </div>
+                                {ehAutor && (
+                                    <div className="lista-avaliacoes-acoes">
 
-                        <div className="lista-avaliacoes-nota">
-                            <span aria-hidden="true">
-                                {'★'.repeat(estrelas)}
-                                {'☆'.repeat(5 - estrelas)}
-                            </span>
+                                        {editandoId !== avaliacao.id && (
+                                            <button
+                                                type="button"
+                                                className="lista-avaliacoes-editar"
+                                                onClick={() =>
+                                                    setEditandoId(avaliacao.id)
+                                                }
+                                            >
+                                                Editar avaliação
+                                            </button>
+                                        )}
 
-                            <strong>
-                                {media.toFixed(1).replace('.', ',')}/5
-                            </strong>
-                        </div>
+                                        <button
+                                            type="button"
+                                            className="lista-avaliacoes-excluir"
+                                            onClick={() =>
+                                                excluirAvaliacao(avaliacao.id)
+                                            }
+                                            disabled={
+                                                excluindoId === avaliacao.id
+                                            }
+                                        >
+                                            {excluindoId === avaliacao.id
+                                                ? 'Excluindo...'
+                                                : 'Excluir avaliação'}
+                                        </button>
 
-                        {avaliacao.comentario?.trim() && (
-                            <p>{avaliacao.comentario}</p>
-                        )}
+                                    </div>
+                                )}
 
-                        {ehAutor && editandoId !== avaliacao.id && (
-                            <button
-                                type="button"
-                                className="lista-avaliacoes-editar"
-                                onClick={() =>
-                                    setEditandoId(avaliacao.id)
-                                }
-                            >
-                                Editar avaliação
-                            </button>
-                        )}
+                                {ehAutor &&
+                                    editandoId === avaliacao.id && (
 
-                        {ehAutor && editandoId === avaliacao.id && (
-                            <EditorAvaliacao
-                                avaliacao={avaliacao}
-                                token={usuario.token}
-                                onCancelar={() =>
-                                    setEditandoId(null)
-                                }
-                                onSalva={() => {
-                                    setEditandoId(null);
-                                    onAlterada?.();
-                                }}
-                            />
-                        )}
+                                    <EditorAvaliacao
+                                        avaliacao={avaliacao}
+                                        token={usuario.token}
+                                        onCancelar={() =>
+                                            setEditandoId(null)
+                                        }
+                                        onSalva={() => {
+                                            setEditandoId(null);
+                                            onAlterada?.();
+                                        }}
+                                    />
+                                )}
 
-                        {ehAutor && (
-                            <button
-                                type="button"
-                                className="lista-avaliacoes-excluir"
-                                onClick={() =>
-                                    excluirAvaliacao(avaliacao.id)
-                                }
-                                disabled={excluindoId === avaliacao.id}
-                            >
-                                {excluindoId === avaliacao.id
-                                    ? 'Excluindo...'
-                                    : 'Excluir avaliação'}
-                            </button>
-                        )}
-                    </article>
-                );
-            })}
+                            </article>
+                        );
+                    })}
+                </div>
+            )}
         </section>
     );
 }
