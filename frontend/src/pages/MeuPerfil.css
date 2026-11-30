@@ -1,182 +1,567 @@
 
-/* Página de perfil */
+/* ========================================
+   MEU ESPAÇO — LAMPIÃO GUIA
+   ======================================== */
 
 .perfil-pagina {
     min-height: 85vh;
-    padding: 60px 20px;
-    background-color: var(--cor-fundo);
+    background: var(--cor-fundo);
     color: var(--cor-texto);
 }
 
 .perfil-container {
-    width: 100%;
-    max-width: 650px;
+    width: 84%;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 36px;
+    padding: 45px 0 100px;
+}
 
-    border: 4px double var(--cor-borda);
+/* ========================================
+   HERO RETRÔ
+   ======================================== */
+
+.perfil-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    padding: 35px 0 110px;
+
+    background:
+        radial-gradient(
+            ellipse at 77% 45%,
+            rgba(217, 142, 4, 0.12),
+            transparent 45%
+        ),
+        #2A1714;
+
+    color: #F3E9D2;
+}
+
+.perfil-hero-conteudo {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+
+    width: 84%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.perfil-hero-texto {
+    min-width: 0;
+}
+
+.perfil-hero-etiqueta {
+    display: block;
+    margin-bottom: 20px;
+
+    color: #F5C443;
+    font-family: var(--fonte-destaque);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.perfil-hero h1 {
+    margin: 0 0 18px;
+
+    color: #FFF5E2;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+
+    text-shadow: 3px 4px 0 #A33B2A;
+    overflow-wrap: anywhere;
+}
+
+.perfil-hero p {
+    max-width: 600px;
+    margin: 0;
+
+    color: #E8D9B8;
+    font-family: var(--fonte-texto);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Raio de luz oficial */
+
+.perfil-hero-raio {
+    display: block;
+    flex-shrink: 0;
+
+    width: clamp(160px, 23vw, 280px);
+    height: auto;
+
+    object-fit: contain;
+    transform: rotate(-9deg);
+
+    filter: drop-shadow(
+        7px 8px 0 rgba(0, 0, 0, 0.2)
+    );
+}
+
+/* Faixas onduladas do orgulho */
+
+.perfil-hero-faixas {
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    z-index: 3;
+
+    width: 100%;
+    height: 125px;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+   ======================================== */
+
+.perfil-etiqueta {
+    display: block;
+    margin-bottom: 14px;
+
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.perfil-secao-cabecalho {
+    margin-bottom: 28px;
+}
+
+.perfil-secao-cabecalho h2 {
+    margin: 0 0 13px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.perfil-secao-cabecalho p {
+    max-width: 740px;
+    margin: 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   CONTRIBUIÇÕES
+   ======================================== */
+
+.perfil-contribuicoes {
+    margin-bottom: 85px;
+}
+
+.perfil-contribuicoes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Fichas ilustradas */
+
+.perfil-contribuicao-card {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+
+    min-height: 215px;
+    padding: 24px;
+
+    background: #FFF8EB;
+    border: 2px solid #3B2A1E;
+    border-radius: 14px;
+
+    box-shadow: 5px 5px 0 #3B2A1E;
+}
+
+.perfil-contribuicao-ilustracao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    height: 150px;
+
+    padding-right: 18px;
+    border-right: 1px solid #B8946C;
+}
+
+.perfil-ilustracao-svg {
+    display: block;
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+}
+
+.perfil-contribuicao-texto {
+    min-width: 0;
+}
+
+.perfil-contribuicao-texto h3 {
+    margin: 0 0 12px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.perfil-contribuicao-texto p {
+    margin: 0 0 18px;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.91rem;
+    line-height: 1.65;
+}
+
+.perfil-em-breve {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 12px;
+
+    color: var(--cor-borda);
+    background: #F3E9D2;
+
+    border: 1px solid #C4AC8C;
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ========================================
+   AÇÕES RÁPIDAS
+   ======================================== */
+
+.perfil-acoes-rapidas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    margin-top: 38px;
+    padding: 24px 28px;
+
+    background: #E8D9B8;
+    border: 1px solid #9D8266;
     border-radius: 12px;
 }
 
-.perfil-container h1 {
-    margin: 0 0 16px;
+.perfil-acoes-apresentacao {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.perfil-acoes-simbolo {
+    color: var(--cor-ambar);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.perfil-acoes-apresentacao > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.perfil-acoes-apresentacao strong {
+    font-family: var(--fonte-destaque);
+    font-size: 0.92rem;
+}
+
+.perfil-acoes-apresentacao div span {
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.81rem;
+}
+
+.perfil-acoes-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.perfil-acoes-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 10px 16px;
+
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.81rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.perfil-acao-conta {
+    color: var(--cor-texto);
+    background: #FFF8EB;
+    border: 1px solid var(--cor-borda);
+}
+
+.perfil-acao-explorar {
+    color: var(--cor-texto);
+    background: var(--cor-ambar);
+    border: 1px solid var(--cor-borda);
+}
+
+.perfil-acao-sugerir {
+    color: #FFF8EB;
+    background: #3B2A1E;
+    border: 1px solid #3B2A1E;
+}
+
+.perfil-acao-conta:hover {
+    background: #F3E9D2;
+}
+
+.perfil-acao-explorar:hover {
+    background: #F5C443;
+}
+
+.perfil-acao-sugerir:hover {
+    background: var(--cor-vermelho);
+}
+
+/* ========================================
+   MINHA CONTA
+   ======================================== */
+
+.perfil-conta {
+    margin-bottom: 70px;
+    scroll-margin-top: 35px;
+}
+
+.perfil-conta-cartao {
+    padding: 35px 39px;
+
+    background: #FFF8EB;
+    border: 2px solid #3B2A1E;
+    border-radius: 12px;
+
+    box-shadow: 5px 5px 0 #3B2A1E;
+}
+
+.perfil-identidade {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+
+    padding-bottom: 27px;
+    border-bottom: 1px solid #D4C2A6;
+}
+
+.perfil-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 74px;
+    height: 74px;
+
+    background: var(--cor-ambar);
+    color: #FFF8EB;
+
+    border: 2px solid #3B2A1E;
+    border-radius: 50%;
 
     font-family: var(--fonte-titulo);
-    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-size: 2.1rem;
+}
+
+.perfil-identidade h3 {
+    margin: 0 0 7px;
+
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.45rem, 3vw, 2rem);
     font-weight: 400;
+
+    overflow-wrap: anywhere;
 }
 
-.perfil-container > p {
+.perfil-identidade span {
+    color: var(--cor-borda);
     font-family: var(--fonte-texto);
-    line-height: 1.6;
+    font-size: 0.9rem;
 }
-
-/* Informações do usuário */
 
 .perfil-informacoes {
-    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+
+    margin-top: 30px;
 }
 
 .perfil-campo {
-    padding: 18px 0;
-    border-bottom: 1px solid var(--cor-borda);
+    min-width: 0;
 }
 
 .perfil-campo strong {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--cor-vermelho);
     font-family: var(--fonte-destaque);
+    font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0.05em;
 }
 
 .perfil-campo p {
-    margin: 8px 0 0;
+    margin: 0;
+
+    color: var(--cor-texto);
     font-family: var(--fonte-texto);
+    font-size: 1rem;
+
+    overflow-wrap: anywhere;
 }
 
-/* Botão para abrir a edição */
-
 .perfil-botao {
-    display: inline-block;
-    margin-top: 24px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-top: 33px;
     padding: 13px 24px;
 
-    background-color: var(--cor-ambar);
+    background: var(--cor-ambar);
     color: var(--cor-texto);
 
     border: 1px solid var(--cor-borda);
-    border-radius: 8px;
+    border-radius: 999px;
 
     font-family: var(--fonte-destaque);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 700;
-
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
 .perfil-botao:hover {
-    background-color: var(--cor-superficie);
+    background: #F5C443;
 }
 
-/* Formulário de edição */
+/* ========================================
+   FORMULÁRIO DE EDIÇÃO
+   ======================================== */
 
 .perfil-formulario {
     display: flex;
     flex-direction: column;
     gap: 12px;
 
-    margin-top: 32px;
-    padding-top: 28px;
+    margin-top: 30px;
+    padding-top: 27px;
 
-    border-top: 1px solid var(--cor-borda);
+    border-top: 1px solid #D4C2A6;
 }
 
 .perfil-formulario h2 {
-    margin: 0 0 12px;
+    margin: 0 0 14px;
 
     font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
+    font-size: 1.7rem;
     font-weight: 400;
 }
 
 .perfil-formulario label {
+    margin-top: 6px;
+
+    color: var(--cor-texto);
     font-family: var(--fonte-destaque);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .perfil-formulario input {
-    display: block;
     width: 100%;
     min-width: 0;
-    box-sizing: border-box;
-
-    padding: 13px 14px;
     margin-bottom: 10px;
+    padding: 14px 16px;
 
-    background-color: var(--cor-superficie);
     color: var(--cor-texto);
+    background: #F3E9D2;
 
-    border: 1px solid var(--cor-borda);
+    border: 1px solid #9C7B5B;
     border-radius: 8px;
 
     font-family: var(--fonte-texto);
     font-size: 0.95rem;
-
-    transition: border-color 0.2s ease;
 }
 
-.perfil-formulario input:focus {
-    outline: 2px solid var(--cor-ambar);
+.perfil-formulario input:focus-visible {
+    outline: 3px solid rgba(217, 142, 4, 0.4);
     outline-offset: 2px;
 }
-
-.perfil-formulario input::placeholder {
-    opacity: 0.65;
-}
-
-/* Ações do formulário */
 
 .perfil-formulario-acoes {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 8px;
+
+    margin-top: 13px;
 }
 
 .perfil-formulario-acoes button {
-    padding: 13px 24px;
+    min-height: 46px;
+    padding: 12px 22px;
 
     border: 1px solid var(--cor-borda);
-    border-radius: 8px;
+    border-radius: 999px;
 
     font-family: var(--fonte-destaque);
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     font-weight: 700;
-
     cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
-/* Salvar alterações */
-
 .perfil-formulario-acoes button:first-child {
-    background-color: var(--cor-ambar);
+    background: var(--cor-ambar);
     color: var(--cor-texto);
 }
 
 .perfil-formulario-acoes button:first-child:hover {
-    background-color: var(--cor-superficie);
+    background: #F5C443;
 }
 
-/* Cancelar */
-
 .perfil-formulario-acoes button:last-child {
-    background-color: transparent;
+    background: transparent;
     color: var(--cor-texto);
 }
 
 .perfil-formulario-acoes button:last-child:hover {
-    background-color: var(--cor-superficie);
+    background: #E8D9B8;
 }
 
 .perfil-formulario-acoes button:disabled {
@@ -184,141 +569,93 @@
     cursor: not-allowed;
 }
 
-/* Mensagens de sucesso e erro */
-
-.perfil-container [role="status"] {
-    margin-top: 20px;
-    padding: 12px 16px;
-
-    border-left: 4px solid var(--cor-ambar);
-    background-color: var(--cor-superficie);
-
-    font-family: var(--fonte-texto);
-    font-size: 0.9rem;
-}
-
-.perfil-container [role="alert"] {
-    margin-top: 16px;
-    font-family: var(--fonte-texto);
-    font-weight: 600;
-}
-
-/* Link para entrar na conta */
-
-.perfil-link {
-    display: inline-flex;
-    margin-top: 20px;
-    padding: 14px 24px;
-
-    background-color: var(--cor-ambar);
-    color: var(--cor-texto);
-
-    border-radius: 8px;
-
-    font-family: var(--fonte-destaque);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.perfil-link:hover {
-    background-color: var(--cor-superficie);
-}
-
-/* Responsividade */
-
-@media (max-width: 600px) {
-    .perfil-pagina {
-        padding: 32px 16px;
-    }
-
-    .perfil-container {
-        padding: 24px;
-    }
-
-    .perfil-formulario-acoes {
-        flex-direction: column;
-    }
-
-    .perfil-formulario-acoes button {
-        width: 100%;
-    }
-}
-
-/* Exclusão de conta */
+/* ========================================
+   GERENCIAMENTO DA CONTA
+   ======================================== */
 
 .perfil-exclusao {
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--cor-borda);
+    padding: 34px 39px;
+
+    background: #E8D9B8;
+    border: 1px solid #9D8266;
+    border-radius: 12px;
 }
 
 .perfil-exclusao h2 {
     margin: 0 0 14px;
+
     font-family: var(--fonte-titulo);
-    font-size: 1.6rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
     font-weight: 400;
 }
 
 .perfil-exclusao > p {
+    max-width: 720px;
+    margin: 0;
+
+    color: var(--cor-borda);
     font-family: var(--fonte-texto);
-    line-height: 1.7;
+    font-size: 0.95rem;
+    line-height: 1.75;
 }
 
 .perfil-botao-excluir {
-    margin-top: 16px;
+    margin-top: 24px;
     padding: 12px 20px;
 
-    background-color: transparent;
-    color: #A33B2A;
+    color: var(--cor-vermelho);
+    background: transparent;
 
-    border: 1px solid #A33B2A;
-    border-radius: 8px;
+    border: 1px solid var(--cor-vermelho);
+    border-radius: 999px;
 
     font-family: var(--fonte-destaque);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 700;
-
     cursor: pointer;
 }
 
 .perfil-botao-excluir:hover {
-    background-color: #A33B2A;
     color: #FFF8EB;
+    background: var(--cor-vermelho);
 }
 
-/* Confirmação */
+/* ========================================
+   CONFIRMAÇÃO DE EXCLUSÃO
+   ======================================== */
 
 .perfil-confirmacao {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
 
-    margin-top: 24px;
-    padding: 20px;
+    margin-top: 25px;
+    padding: 24px;
 
-    background-color: var(--cor-superficie);
-    border: 1px solid var(--cor-borda);
+    background: #FFF8EB;
+    border: 1px solid #9D8266;
     border-radius: 10px;
 }
 
 .perfil-confirmacao p {
     margin: 0;
+
     font-family: var(--fonte-texto);
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .perfil-confirmacao label {
     font-family: var(--fonte-texto);
-    font-size: 0.9rem;
+    font-size: 0.93rem;
 }
 
 .perfil-confirmacao input {
     width: 100%;
-    box-sizing: border-box;
-    padding: 12px;
+    max-width: 340px;
+    padding: 13px 15px;
 
-    background-color: var(--cor-fundo);
     color: var(--cor-texto);
+    background: var(--cor-fundo);
 
     border: 1px solid var(--cor-borda);
     border-radius: 8px;
@@ -326,39 +663,33 @@
     font-family: var(--fonte-texto);
 }
 
-.perfil-confirmacao input:focus {
-    outline: 2px solid var(--cor-ambar);
-    outline-offset: 2px;
-}
-
-/* Botões de confirmação */
-
 .perfil-exclusao-acoes {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 8px;
 }
 
 .perfil-exclusao-acoes button {
-    padding: 12px 18px;
+    min-height: 44px;
+    padding: 12px 20px;
 
-    border-radius: 8px;
+    border-radius: 999px;
+
     font-family: var(--fonte-destaque);
+    font-size: 0.86rem;
     font-weight: 700;
-
     cursor: pointer;
 }
 
 .perfil-confirmar-exclusao {
-    background-color: #A33B2A;
     color: #FFF8EB;
-    border: 1px solid #A33B2A;
+    background: var(--cor-vermelho);
+    border: 1px solid var(--cor-vermelho);
 }
 
 .perfil-cancelar-exclusao {
-    background-color: transparent;
     color: var(--cor-texto);
+    background: transparent;
     border: 1px solid var(--cor-borda);
 }
 
@@ -367,12 +698,230 @@
     cursor: not-allowed;
 }
 
-@media (max-width: 600px) {
+/* ========================================
+   MENSAGENS E VISITANTES
+   ======================================== */
+
+.perfil-mensagem {
+    padding: 15px 18px;
+
+    color: #365126;
+    background: #E4EBCF;
+
+    border-left: 4px solid var(--cor-verde);
+    border-radius: 7px;
+
+    font-family: var(--fonte-texto);
+}
+
+.perfil-erro,
+.perfil-pagina [role="alert"] {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+.perfil-visitante {
+    width: 84%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 70px 0 100px;
+}
+
+.perfil-visitante h1 {
+    margin: 0 0 16px;
+
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.perfil-visitante p {
+    font-family: var(--fonte-texto);
+    line-height: 1.7;
+}
+
+.perfil-link {
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 14px 22px;
+
+    color: var(--cor-texto);
+    background: var(--cor-ambar);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+   ======================================== */
+
+.perfil-pagina a:focus-visible,
+.perfil-pagina button:focus-visible,
+.perfil-pagina input:focus-visible {
+    outline: 3px solid var(--cor-ambar);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 1000px) {
+    .perfil-contribuicoes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-contribuicao-card {
+        grid-template-columns: 145px minmax(0, 1fr);
+    }
+
+    .perfil-acoes-rapidas {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ========================================
+   CELULARES
+   ======================================== */
+
+@media (max-width: 700px) {
+    .perfil-container {
+        width: auto;
+        margin: 0 20px;
+        padding: 38px 0 75px;
+    }
+
+    .perfil-hero {
+        min-height: auto;
+        padding: 35px 0 95px;
+    }
+
+    .perfil-hero-conteudo {
+        width: auto;
+        margin: 0 20px;
+        gap: 15px;
+    }
+
+    .perfil-hero h1 {
+        font-size: clamp(2.15rem, 8vw, 3rem);
+        text-shadow: 2px 3px 0 #A33B2A;
+    }
+
+    .perfil-hero-raio {
+        width: 130px;
+        opacity: 0.8;
+    }
+
+    .perfil-hero-faixas {
+        height: 90px;
+    }
+
+    .perfil-contribuicoes,
+    .perfil-conta {
+        margin-bottom: 58px;
+    }
+
+    .perfil-contribuicao-card {
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 16px;
+        padding: 19px;
+    }
+
+    .perfil-contribuicao-ilustracao {
+        height: 130px;
+        padding-right: 14px;
+    }
+
+    .perfil-acoes-rapidas {
+        padding: 22px;
+    }
+
+    .perfil-conta-cartao,
+    .perfil-exclusao {
+        padding: 26px 22px;
+    }
+
+    .perfil-informacoes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .perfil-hero-raio {
+        position: absolute;
+        right: -35px;
+        bottom: -35px;
+        width: 135px;
+        opacity: 0.25;
+    }
+
+    .perfil-hero-texto {
+        position: relative;
+        z-index: 2;
+    }
+
+    .perfil-contribuicao-card {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .perfil-contribuicao-ilustracao {
+        justify-content: flex-start;
+        width: 125px;
+        height: 110px;
+        padding: 0;
+        border: 0;
+    }
+
+    .perfil-contribuicao-texto h3 {
+        font-size: 1.45rem;
+    }
+
+    .perfil-acoes-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .perfil-acoes-links a {
+        width: 100%;
+    }
+
+    .perfil-avatar {
+        width: 58px;
+        height: 58px;
+        font-size: 1.65rem;
+    }
+
+    .perfil-identidade {
+        gap: 13px;
+    }
+
+    .perfil-formulario-acoes,
     .perfil-exclusao-acoes {
         flex-direction: column;
     }
 
-    .perfil-exclusao-acoes button {
+    .perfil-formulario-acoes button,
+    .perfil-exclusao-acoes button,
+    .perfil-botao {
         width: 100%;
+    }
+
+    .perfil-confirmacao {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .perfil-pagina a,
+    .perfil-pagina button {
+        transition: none;
     }
 }
