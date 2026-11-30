@@ -1,17 +1,39 @@
 
 import { useState } from 'react';
+
 import './FormularioAvaliacao.css';
 import './EditorAvaliacao.css';
 
 const criterios = [
-    { campo: 'notaIdentidadeGenero', nome: 'Respeito à identidade de gênero' },
-    { campo: 'notaNaoDiscriminacao', nome: 'Ausência de discriminação' },
-    { campo: 'notaInclusao', nome: 'Inclusão e diversidade' },
-    { campo: 'notaAcolhimento', nome: 'Acolhimento' },
-    { campo: 'notaAtencaoResolucao', nome: 'Atenção e resolução' }
+    {
+        campo: 'notaIdentidadeGenero',
+        nome: 'Respeito à identidade de gênero'
+    },
+    {
+        campo: 'notaNaoDiscriminacao',
+        nome: 'Ausência de discriminação'
+    },
+    {
+        campo: 'notaInclusao',
+        nome: 'Inclusão e diversidade'
+    },
+    {
+        campo: 'notaAcolhimento',
+        nome: 'Acolhimento'
+    },
+    {
+        campo: 'notaAtencaoResolucao',
+        nome: 'Atenção e resolução'
+    }
 ];
 
-function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
+function EditorAvaliacao({
+    avaliacao,
+    token,
+    onSalva,
+    onCancelar
+}) {
+
     const [notas, setNotas] = useState({
         notaIdentidadeGenero: avaliacao.notaIdentidadeGenero,
         notaNaoDiscriminacao: avaliacao.notaNaoDiscriminacao,
@@ -20,7 +42,14 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
         notaAtencaoResolucao: avaliacao.notaAtencaoResolucao
     });
 
-    const [comentario, setComentario] = useState(avaliacao.comentario || '');
+    const [comentario, setComentario] = useState(
+        avaliacao.comentario || ''
+    );
+
+    const [anonima, setAnonima] = useState(
+        avaliacao.anonima !== false
+    );
+
     const [salvando, setSalvando] = useState(false);
     const [erro, setErro] = useState('');
 
@@ -33,26 +62,38 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
 
     async function salvar(evento) {
         evento.preventDefault();
+
         setSalvando(true);
         setErro('');
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/avaliacoes/${avaliacao.id}?usuarioId=${usuarioId}`,
+                `http://localhost:8080/avaliacoes/${avaliacao.id}`,
                 {
                     method: 'PUT',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${token}`
                     },
                     body: JSON.stringify({
                         ...notas,
-                        comentario: comentario.trim()
+                        comentario: comentario.trim(),
+                        anonima
                     })
                 }
             );
 
+            if (resposta.status === 401) {
+                setErro(
+                    'Sua sessão expirou. Entre novamente.'
+                );
+                return;
+            }
+
             if (resposta.status === 403) {
-                setErro('Você não pode editar esta avaliação.');
+                setErro(
+                    'Você não pode editar esta avaliação.'
+                );
                 return;
             }
 
@@ -60,17 +101,22 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
                 throw new Error('Erro ao atualizar avaliação');
             }
 
-            onSalva();
+            onSalva?.();
 
         } catch {
-            setErro('Não foi possível salvar as alterações.');
+            setErro(
+                'Não foi possível salvar as alterações.'
+            );
         } finally {
             setSalvando(false);
         }
     }
 
     return (
-        <form className="formulario-avaliacao editor-avaliacao" onSubmit={salvar}>
+        <form
+            className="formulario-avaliacao editor-avaliacao"
+            onSubmit={salvar}
+        >
             <h3>Editar sua avaliação</h3>
 
             {criterios.map((criterio) => (
@@ -82,16 +128,23 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
                             <label
                                 key={nota}
                                 className={`avaliacao-estrela ${
-                                    nota <= notas[criterio.campo] ? 'ativa' : ''
+                                    nota <= notas[criterio.campo]
+                                        ? 'ativa'
+                                        : ''
                                 }`}
                             >
                                 <input
                                     type="radio"
                                     name={`edicao-${avaliacao.id}-${criterio.campo}`}
                                     value={nota}
-                                    checked={notas[criterio.campo] === nota}
+                                    checked={
+                                        notas[criterio.campo] === nota
+                                    }
                                     onChange={() =>
-                                        alterarNota(criterio.campo, nota)
+                                        alterarNota(
+                                            criterio.campo,
+                                            nota
+                                        )
                                     }
                                     aria-label={`${nota} de 5 estrelas`}
                                     required
@@ -105,7 +158,9 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
             ))}
 
             <div className="formulario-avaliacao-campo">
-                <label htmlFor={`comentario-edicao-${avaliacao.id}`}>
+                <label
+                    htmlFor={`comentario-edicao-${avaliacao.id}`}
+                >
                     Seu comentário
                 </label>
 
@@ -113,15 +168,46 @@ function EditorAvaliacao({ avaliacao, usuarioId, onSalva, onCancelar }) {
                     id={`comentario-edicao-${avaliacao.id}`}
                     rows={4}
                     value={comentario}
-                    onChange={(evento) => setComentario(evento.target.value)}
+                    onChange={(evento) =>
+                        setComentario(evento.target.value)
+                    }
                 />
             </div>
+
+            <fieldset className="formulario-anonimato">
+                <legend>Como deseja exibir sua avaliação?</legend>
+
+                <label>
+                    <input
+                        type="radio"
+                        name={`anonimato-${avaliacao.id}`}
+                        checked={anonima}
+                        onChange={() => setAnonima(true)}
+                    />
+                    Publicar anonimamente
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name={`anonimato-${avaliacao.id}`}
+                        checked={!anonima}
+                        onChange={() => setAnonima(false)}
+                    />
+                    Mostrar meu nome
+                </label>
+            </fieldset>
 
             {erro && <p role="alert">{erro}</p>}
 
             <div className="editor-avaliacao-acoes">
-                <button type="submit" disabled={salvando}>
-                    {salvando ? 'Salvando...' : 'Salvar alterações'}
+                <button
+                    type="submit"
+                    disabled={salvando}
+                >
+                    {salvando
+                        ? 'Salvando...'
+                        : 'Salvar alterações'}
                 </button>
 
                 <button

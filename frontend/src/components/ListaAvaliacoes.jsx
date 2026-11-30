@@ -1,8 +1,11 @@
-import EditorAvaliacao from './EditorAvaliacao';
+
 import { useEffect, useState } from 'react';
+import EditorAvaliacao from './EditorAvaliacao';
+
 import './ListaAvaliacoes.css';
 
 function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
+
     const [avaliacoes, setAvaliacoes] = useState([]);
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState('');
@@ -16,9 +19,16 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
         setCarregando(true);
         setErro('');
 
+        const headers = usuario?.token
+            ? { Authorization: `Bearer ${usuario.token}` }
+            : {};
+
         fetch(
             `http://localhost:8080/servicos/${servicoId}/avaliacoes`,
-            { signal: controller.signal }
+            {
+                signal: controller.signal,
+                headers
+            }
         )
             .then((resposta) => {
                 if (!resposta.ok) {
@@ -27,7 +37,9 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
 
                 return resposta.json();
             })
-            .then((dados) => setAvaliacoes(dados))
+            .then((dados) => {
+                setAvaliacoes(dados);
+            })
             .catch((falha) => {
                 if (falha.name !== 'AbortError') {
                     setErro('Não foi possível carregar os relatos.');
@@ -40,31 +52,42 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
             });
 
         return () => controller.abort();
-    }, [servicoId]);
 
-    // Função de exclusão: fora do useEffect
+    }, [servicoId, usuario?.token]);
+
     async function excluirAvaliacao(avaliacaoId) {
+
         const confirmou = window.confirm(
             'Tem certeza de que deseja excluir sua avaliação?'
         );
 
-        if (!confirmou) {
-            return;
-        }
+        if (!confirmou) return;
 
         setErroExclusao('');
         setExcluindoId(avaliacaoId);
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/avaliacoes/${avaliacaoId}?usuarioId=${usuario.id}`,
+                `http://localhost:8080/avaliacoes/${avaliacaoId}`,
                 {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: {
+                        Authorization: `Bearer ${usuario.token}`
+                    }
                 }
             );
 
+            if (resposta.status === 401) {
+                setErroExclusao(
+                    'Sua sessão expirou. Entre novamente.'
+                );
+                return;
+            }
+
             if (resposta.status === 403) {
-                setErroExclusao('Você não pode excluir esta avaliação.');
+                setErroExclusao(
+                    'Você não pode excluir esta avaliação.'
+                );
                 return;
             }
 
@@ -81,7 +104,9 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
             onAlterada?.();
 
         } catch {
-            setErroExclusao('Não foi possível excluir a avaliação.');
+            setErroExclusao(
+                'Não foi possível excluir a avaliação.'
+            );
         } finally {
             setExcluindoId(null);
         }
@@ -96,28 +121,40 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
             avaliacao.notaAtencaoResolucao
         ];
 
-        const soma = notas.reduce((total, nota) => total + nota, 0);
-
-        return soma / notas.length;
+        return notas.reduce(
+            (total, nota) => total + nota,
+            0
+        ) / notas.length;
     }
 
     return (
         <section className="lista-avaliacoes">
             <h2>Relatos da comunidade</h2>
 
-            {erroExclusao && <p role="alert">{erroExclusao}</p>}
+            {erroExclusao && (
+                <p role="alert">{erroExclusao}</p>
+            )}
 
-            {carregando && <p>Carregando relatos...</p>}
+            {carregando && (
+                <p>Carregando relatos...</p>
+            )}
 
-            {erro && <p role="alert">{erro}</p>}
+            {erro && (
+                <p role="alert">{erro}</p>
+            )}
 
             {!carregando && !erro && avaliacoes.length === 0 && (
                 <p>Ainda não há relatos publicados.</p>
             )}
 
             {!carregando && !erro && avaliacoes.map((avaliacao) => {
+
                 const media = calcularMedia(avaliacao);
                 const estrelas = Math.round(media);
+
+                const ehAutor =
+                    Boolean(usuario?.token) &&
+                    avaliacao.minhaAvaliacao === true;
 
                 return (
                     <article
@@ -125,7 +162,14 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
                         key={avaliacao.id}
                     >
                         <div className="lista-avaliacoes-cabecalho">
-                            <strong>Avaliação da comunidade</strong>
+                            <strong>
+                                {avaliacao.nomeAutor}
+                                {ehAutor && (
+                                    <span className="avaliacao-indicador-propria">
+                                        {' '}(sua avaliação)
+                                    </span>
+                                )}
+                            </strong>
 
                             {avaliacao.dataAvaliacao && (
                                 <time dateTime={avaliacao.dataAvaliacao}>
@@ -151,44 +195,46 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
                             <p>{avaliacao.comentario}</p>
                         )}
 
-                        {usuario &&
-                            Number(usuario.id) === Number(avaliacao.usuarioId) &&
-                            editandoId !== avaliacao.id && (
-                                <button
-                                    type="button"
-                                    className="lista-avaliacoes-editar"
-                                    onClick={() => setEditandoId(avaliacao.id)}
-                                >
-                                    Editar avaliação
-                                </button>
-                            )}
+                        {ehAutor && editandoId !== avaliacao.id && (
+                            <button
+                                type="button"
+                                className="lista-avaliacoes-editar"
+                                onClick={() =>
+                                    setEditandoId(avaliacao.id)
+                                }
+                            >
+                                Editar avaliação
+                            </button>
+                        )}
 
-                        {editandoId === avaliacao.id &&
-                            usuario &&
-                            Number(usuario.id) === Number(avaliacao.usuarioId) && (
-                                <EditorAvaliacao
-                                    avaliacao={avaliacao}
-                                    usuarioId={usuario.id}
-                                    onCancelar={() => setEditandoId(null)}
-                                    onSalva={() => {
-                                        setEditandoId(null);
-                                        onAlterada?.();
-                                    }}
-                                />
-                            )}
-                        {usuario &&
-                            Number(usuario.id) === Number(avaliacao.usuarioId) && (
-                                <button
-                                    type="button"
-                                    className="lista-avaliacoes-excluir"
-                                    onClick={() => excluirAvaliacao(avaliacao.id)}
-                                    disabled={excluindoId === avaliacao.id}
-                                >
-                                    {excluindoId === avaliacao.id
-                                        ? 'Excluindo...'
-                                        : 'Excluir avaliação'}
-                                </button>
-                            )}
+                        {ehAutor && editandoId === avaliacao.id && (
+                            <EditorAvaliacao
+                                avaliacao={avaliacao}
+                                token={usuario.token}
+                                onCancelar={() =>
+                                    setEditandoId(null)
+                                }
+                                onSalva={() => {
+                                    setEditandoId(null);
+                                    onAlterada?.();
+                                }}
+                            />
+                        )}
+
+                        {ehAutor && (
+                            <button
+                                type="button"
+                                className="lista-avaliacoes-excluir"
+                                onClick={() =>
+                                    excluirAvaliacao(avaliacao.id)
+                                }
+                                disabled={excluindoId === avaliacao.id}
+                            >
+                                {excluindoId === avaliacao.id
+                                    ? 'Excluindo...'
+                                    : 'Excluir avaliação'}
+                            </button>
+                        )}
                     </article>
                 );
             })}

@@ -1,14 +1,30 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router';
+
 import './FormularioAvaliacao.css';
 
 const criterios = [
-    { campo: 'notaIdentidadeGenero', nome: 'Respeito à identidade de gênero' },
-    { campo: 'notaNaoDiscriminacao', nome: 'Ausência de discriminação' },
-    { campo: 'notaInclusao', nome: 'Inclusão e diversidade' },
-    { campo: 'notaAcolhimento', nome: 'Acolhimento' },
-    { campo: 'notaAtencaoResolucao', nome: 'Atenção e resolução' }
+    {
+        campo: 'notaIdentidadeGenero',
+        nome: 'Respeito à identidade de gênero'
+    },
+    {
+        campo: 'notaNaoDiscriminacao',
+        nome: 'Ausência de discriminação'
+    },
+    {
+        campo: 'notaInclusao',
+        nome: 'Inclusão e diversidade'
+    },
+    {
+        campo: 'notaAcolhimento',
+        nome: 'Acolhimento'
+    },
+    {
+        campo: 'notaAtencaoResolucao',
+        nome: 'Atenção e resolução'
+    }
 ];
 
 const notasIniciais = {
@@ -20,8 +36,11 @@ const notasIniciais = {
 };
 
 function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
+
     const [notas, setNotas] = useState(notasIniciais);
     const [comentario, setComentario] = useState('');
+    const [anonima, setAnonima] = useState(true);
+
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState('');
     const [sucesso, setSucesso] = useState('');
@@ -29,47 +48,66 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
     function alterarNota(campo, valor) {
         setNotas((anteriores) => ({
             ...anteriores,
-            [campo]: valor === '' ? '' : Number(valor)
+            [campo]: Number(valor)
         }));
     }
 
     async function publicar(evento) {
         evento.preventDefault();
+
         setErro('');
         setSucesso('');
         setEnviando(true);
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/${servicoId}/avaliacoes?usuarioId=${usuario.id}`,
+                `http://localhost:8080/servicos/${servicoId}/avaliacoes`,
                 {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${usuario.token}`
                     },
                     body: JSON.stringify({
                         ...notas,
-                        comentario: comentario.trim()
+                        comentario: comentario.trim(),
+                        anonima
                     })
                 }
             );
 
+            if (resposta.status === 401) {
+                setErro(
+                    'Sua sessão expirou. Entre novamente.'
+                );
+                return;
+            }
+
             if (resposta.status === 409) {
-                setErro('Você já avaliou este serviço.');
+                setErro(
+                    'Você já avaliou este serviço.'
+                );
                 return;
             }
 
             if (!resposta.ok) {
-                throw new Error('Erro ao publicar avaliação.');
+                throw new Error('Erro ao publicar avaliação');
             }
 
-            setSucesso('Sua avaliação foi publicada com sucesso!');
+            setSucesso(
+                'Sua avaliação foi publicada com sucesso!'
+            );
+
             setNotas(notasIniciais);
             setComentario('');
+            setAnonima(true);
+
             onPublicada?.();
 
         } catch {
-            setErro('Não foi possível publicar sua avaliação.');
+            setErro(
+                'Não foi possível publicar sua avaliação.'
+            );
         } finally {
             setEnviando(false);
         }
@@ -79,7 +117,11 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
         return (
             <section className="formulario-avaliacao">
                 <h2>Compartilhe sua experiência</h2>
-                <p>Entre na sua conta para avaliar este serviço.</p>
+
+                <p>
+                    Entre na sua conta para avaliar este serviço.
+                </p>
+
                 <Link
                     to="/login"
                     className="formulario-avaliacao-entrar"
@@ -100,6 +142,7 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
             </p>
 
             <form onSubmit={publicar}>
+
                 {criterios.map((criterio) => (
                     <fieldset
                         className="formulario-avaliacao-campo"
@@ -121,9 +164,14 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
                                         type="radio"
                                         name={criterio.campo}
                                         value={nota}
-                                        checked={notas[criterio.campo] === nota}
+                                        checked={
+                                            notas[criterio.campo] === nota
+                                        }
                                         onChange={() =>
-                                            alterarNota(criterio.campo, nota)
+                                            alterarNota(
+                                                criterio.campo,
+                                                nota
+                                            )
                                         }
                                         aria-label={`${nota} de 5 estrelas`}
                                         required
@@ -150,9 +198,46 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
                         }
                     />
                 </div>
-                
+
+                <fieldset className="formulario-anonimato">
+                    <legend>Como deseja publicar?</legend>
+
+                    <div className="formulario-anonimato-opcoes">
+                        <label>
+                            <input
+                                type="radio"
+                                name="anonimato"
+                                checked={anonima}
+                                onChange={() => setAnonima(true)}
+                            />
+                            Publicar anonimamente
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="anonimato"
+                                checked={!anonima}
+                                onChange={() => setAnonima(false)}
+                            />
+                            Mostrar meu nome
+                        </label>
+
+                        <p>
+                            {anonima
+                                ? 'Seu nome não será exibido junto à avaliação.'
+                                : `Sua avaliação será exibida com o nome ${usuario.nome}.`}
+                        </p>
+
+                        <small>
+                            Sua avaliação continuará vinculada à sua
+                            conta para permitir edições e exclusões.
+                        </small>
+                    </div>
+                </fieldset>
+
                 <div className="formulario-avaliacao-direitos">
-                     <p>
+                    <p>
                         Sofreu ou presenciou discriminação?
                         Conheça os canais oficiais de ajuda.
                     </p>
@@ -166,11 +251,18 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
                     </Link>
                 </div>
 
-                {erro && <p role="alert">{erro}</p>}
-                {sucesso && <p role="status">{sucesso}</p>}
+                {erro && (
+                    <p role="alert">{erro}</p>
+                )}
+
+                {sucesso && (
+                    <p role="status">{sucesso}</p>
+                )}
 
                 <button type="submit" disabled={enviando}>
-                    {enviando ? 'Publicando...' : 'Publicar avaliação'}
+                    {enviando
+                        ? 'Publicando...'
+                        : 'Publicar avaliação'}
                 </button>
             </form>
         </section>

@@ -45,7 +45,8 @@ function Login({ usuario, onLogin, onLogout }) {
             const usuarioLogado = {
                 id: dados.id,
                 nome: dados.nome,
-                perfil: dados.perfil
+                perfil: dados.perfil,
+                token: dados.token
             };
 
             onLogin(usuarioLogado);

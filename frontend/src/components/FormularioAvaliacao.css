@@ -189,3 +189,56 @@
     font-weight: 600;
     text-underline-offset: 4px;
 }
+
+/* Escolha de privacidade da avaliação */
+
+.formulario-avaliacao .formulario-anonimato {
+    display: block;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.formulario-anonimato legend {
+    padding: 0;
+    margin-bottom: 12px;
+    color: var(--cor-texto);
+    font-family: var(--fonte-destaque);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.formulario-anonimato-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background-color: #FFF8EB;
+    border: 1px solid #94785A;
+    border-radius: 8px;
+}
+
+.formulario-anonimato label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.formulario-anonimato input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--cor-vermelho);
+}
+
+.formulario-avaliacao .formulario-anonimato p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+}
+
+.formulario-anonimato small {
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}

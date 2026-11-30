@@ -96,3 +96,10 @@
 .lista-avaliacoes-editar:hover {
     filter: brightness(0.95);
 }
+
+.avaliacao-indicador-propria {
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.8rem;
+    font-weight: 400;
+}

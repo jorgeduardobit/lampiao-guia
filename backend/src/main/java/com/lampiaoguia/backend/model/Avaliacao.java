@@ -29,6 +29,10 @@ public class Avaliacao {
 	
 	@Column(columnDefinition = "TEXT")
 	private String comentario;
+
+	// Define se a avaliação será anônima
+	@Column(name = "anonima", nullable = false)
+	private Boolean anonima;
 	
 	@JdbcTypeCode(SqlTypes.TINYINT)
 	@Column(name = "nota_identidade_genero", nullable = false)
@@ -53,10 +57,14 @@ public class Avaliacao {
 	@Column(name = "data_avaliacao", nullable = false, updatable = false)
 	private LocalDateTime dataAvaliacao;
 	
-	@PrePersist
+	@PrePersist 
 	public void definirDataAvaliacao() {
 		if (dataAvaliacao == null) {
 			dataAvaliacao = LocalDateTime.now();
+		}
+
+		if (anonima == null) {
+			anonima = true;
 		}
 	}
 
@@ -138,6 +146,14 @@ public class Avaliacao {
 
 	public void setNotaNaoDiscriminacao(Integer notaNaoDiscriminacao) {
 		this.notaNaoDiscriminacao = notaNaoDiscriminacao;
+	}
+
+	public Boolean getAnonima() {
+    return anonima;
+	}
+
+	public void setAnonima(Boolean anonima) {
+    this.anonima = anonima;
 	}
 	
 
