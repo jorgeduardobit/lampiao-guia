@@ -1,258 +1,64 @@
+
+/* ========================================
+   HOME — LAMPIÃO GUIA
+   ======================================== */
+
 .home {
-  background-color: #F3E9D2;
+    background-color: #F3E9D2;
+    color: var(--cor-texto);
 }
 
+.home a {
+    text-decoration: none;
+}
+
+/* ========================================
+   HERO ORIGINAL
+   ======================================== */
+
 .home-hero {
-  position: relative;
-  overflow: hidden;
+    position: relative;
+    overflow: hidden;
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
-  align-items: center;
-  gap: 40px;
-  
-  min-height: 660px;
-  padding: 30px 80px 130px;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(320px, 520px);
 
-  background:
-    radial-gradient(circle at top left, rgba(255, 180, 70, 0.07), transparent 30%),
-    radial-gradient(circle at center, rgba(255, 255, 255, 0.03), transparent 35%),
-    #2A1714;
+    align-items: center;
+    gap: 40px;
+
+    min-height: 660px;
+    padding: 30px 80px 130px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(255, 180, 70, 0.07),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at center,
+            rgba(255, 255, 255, 0.03),
+            transparent 35%
+        ),
+        #2A1714;
 }
 
 .home-coluna-texto {
-  position: relative;
-  z-index: 2;
-  max-width: 620px;
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+    min-width: 0;
 }
 
 .home-logo-imagem {
-  display: block;
-  width: 100%;
-  max-width: 620px;
-  height: auto;
-  margin-bottom: 24px;
-}
-
-.home-descricao {
-  max-width: 600px;
-  margin: 0 0 28px;
-
-  font-family: 'Caprasimo', Georgia, serif;
-  color: #FFF5E2;
-  font-size: clamp(1.8rem, 2.5vw, 2.5rem);
-  line-height: 1.15;
-  font-weight: 400;
-}
-
-.home-coluna-ilustracao {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: translateY(45px);
-}
-
-.home-lampiao {
     display: block;
     width: 100%;
-    max-width: 520px;
+    max-width: 620px;
     height: auto;
-
-    transform: translate(-105px, -55px) scale(1.5);
-    transform-origin: center;
+    margin-bottom: 18px;
 }
-
-.home-faixas {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 190px;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.home-listagem {
-  position: relative;
-  margin-top: 0;
-  padding: 70px 80px 90px;
-  background-color: #F3E9D2;
-}
-
-.home-listagem h2 {
-    margin: 0 0 16px;
-    color: #3B2018;
-
-    font-family: var(--fonte-titulo);
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    font-weight: 400;
-    line-height: 1.05;
-}
-
-.home-listagem p {
-  margin: 0;
-  color: #3B2018;
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-
-@media (max-width: 1100px) {
-  .home-hero {
-    grid-template-columns: 1fr;
-    padding: 42px 36px 170px;
-    min-height: auto;
-  }
-
-  .home-coluna-ilustracao {
-    justify-content: flex-end;
-  }
-
-  .home-lampiao {
-    max-width: 420px;
-  }
-
-  .home-listagem {
-    padding: 60px 36px 80px;
-  }
-}
-
-@media (max-width: 768px) {
-  .home-hero {
-    padding: 30px 20px 130px;
-    gap: 24px;
-  }
-
-  .home-logo-imagem {
-    max-width: 420px;
-  }
-
-.home-descricao {
-    font-family: var(--fonte-destaque);
-    font-weight: 700;
-}
-
-  .home-coluna-ilustracao {
-    justify-content: center;
-  }
-
-  .home-lampiao {
-    max-width: 320px;
-  }
-
-  .home-faixas {
-    height: 130px;
-  }
-
-  .home-listagem {
-    padding: 44px 20px 70px;
-  }
-
-  .home-listagem h2 {
-    font-size: 2.5rem;
-  }
-
-  .home-listagem p {
-    font-size: 1.05rem;
-  }
-}
-
-@media (max-width: 1100px) {
-    .home-coluna-ilustracao {
-        transform: none;
-    }
-}
-
-@media (min-width: 1101px) {
-    .home-coluna-texto {
-        transform: translateY(-80px);
-    }
-}
-
-@media (max-width: 1100px) {
-    .home-lampiao {
-        transform: none;
-    }
-}
-
-
-/* Ajustes da Home para celulares */
-
-@media (max-width: 768px) {
-    .home-hero {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        min-height: auto;
-        padding: 36px 20px 118px;
-    }
-
-    .home-coluna-texto {
-        width: 100%;
-        max-width: 100%;
-        transform: none;
-    }
-
-    .home-logo-imagem {
-        width: 100%;
-        max-width: 285px;
-        margin: 0 auto 28px;
-    }
-
-    .home-descricao {
-        max-width: 330px;
-        margin: 0 0 20px;
-        font-size: 1.5rem;
-        line-height: 1.15;
-    }
-
-    .home-hero .barra-busca {
-        width: 100%;
-        max-width: 100%;
-        margin-top: 0;
-    }
-
-    .home-coluna-ilustracao {
-        width: 100%;
-        margin: 28px 0 -56px;
-        justify-content: center;
-        transform: none;
-    }
-
-    .home-lampiao {
-        width: min(82vw, 265px);
-        max-width: none;
-        height: auto;
-        transform: none;
-    }
-
-    .home-faixas {
-        height: 125px;
-        bottom: 0;
-    }
-
-    .home-listagem {
-        padding: 42px 20px 70px;
-    }
-}
-.home-servicos-lista {
-    width: 100%;
-    max-width: 1000px;
-    margin-top: 32px;
-}
-
-.home-listagem h2::before {
-    content: '✦';
-    color: var(--cor-ambar);
-    margin-right: 14px;
-    font-family: Georgia, serif;
-}
-
-
-/* Refinamento da identidade textual da Home */
 
 .home-slogan {
     margin: 0 0 14px;
@@ -276,15 +82,618 @@
     line-height: 1.55;
 }
 
-/* Aproxima a marca dos textos */
+.home-coluna-ilustracao {
+    position: relative;
+    z-index: 2;
 
-.home-logo-imagem {
-    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transform: translateY(45px);
 }
 
-/* Ajustes para celulares */
+.home-lampiao {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+
+    transform: translate(-105px, -55px) scale(1.5);
+    transform-origin: center;
+}
+
+.home-faixas {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+
+    width: 100%;
+    height: 190px;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   BOTÕES DO HERO
+   ======================================== */
+
+.home-hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.home-botao-principal,
+.home-botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 47px;
+    padding: 11px 19px;
+
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.home-botao-principal {
+    color: #2A1714;
+    background: var(--cor-ambar);
+
+    border: 1px solid #6B4A2F;
+}
+
+.home-botao-principal:hover {
+    background: #F5C443;
+}
+
+.home-botao-secundario {
+    color: #F3E9D2;
+    background: transparent;
+
+    border: 1px solid #E8D9B8;
+}
+
+.home-botao-secundario:hover {
+    color: #2A1714;
+    background: #F3E9D2;
+}
+
+/* ========================================
+   ESTRUTURA DAS SEÇÕES
+   ======================================== */
+
+.home-destaques,
+.home-participe,
+.home-explorar {
+    width: calc(100% - 160px);
+    max-width: 1160px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.home-secao-etiqueta {
+    display: block;
+    margin-bottom: 13px;
+
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.home-secao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+
+    margin-bottom: 32px;
+}
+
+.home-secao-cabecalho h2,
+.home-participe h2,
+.home-explorar h2 {
+    margin: 0 0 13px;
+
+    color: #3B2A1E;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.home-secao-cabecalho p,
+.home-participe p,
+.home-explorar p {
+    max-width: 650px;
+    margin: 0;
+
+    color: #6B4A2F;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.home-destaques {
+    padding-top: 75px;
+    padding-bottom: 85px;
+}
+
+/* ========================================
+   LINK PARA O CATÁLOGO
+   ======================================== */
+
+.home-link-catalogo,
+.home-limpar-busca {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 10px 0;
+
+    color: var(--cor-vermelho);
+    background: transparent;
+
+    border: 0;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.home-link-catalogo:hover,
+.home-limpar-busca:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* ========================================
+   CARDS DOS MAIS BEM AVALIADOS
+   ======================================== */
+
+.home-destaques-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.home-destaque-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 290px;
+
+    padding: 25px;
+
+    color: var(--cor-texto);
+    background: #FFF8EB;
+
+    border: 2px solid #3B2A1E;
+    border-radius: 12px;
+
+    box-shadow: 4px 4px 0 #3B2A1E;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.home-destaque-card:hover {
+    transform: translateY(-3px);
+    background: #FBEED7;
+}
+
+.home-destaque-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+.home-destaque-numero {
+    color: var(--cor-vermelho);
+
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+}
+
+.home-destaque-ornamento {
+    color: var(--cor-ambar);
+
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.home-destaque-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+    font-weight: 400;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.home-destaque-local {
+    margin: 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.87rem;
+    line-height: 1.6;
+}
+
+.home-destaque-nota {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: auto;
+    padding-top: 26px;
+}
+
+.home-destaque-nota > strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 74px;
+    height: 74px;
+
+    color: #FFF8EB;
+    background: var(--cor-ambar);
+
+    border: 2px solid #3B2A1E;
+    border-radius: 50%;
+
+    font-family: var(--fonte-titulo);
+    font-size: 1.65rem;
+    font-weight: 400;
+}
+
+.home-destaque-nota > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.83rem;
+}
+
+.home-destaque-estrelas {
+    color: var(--cor-ambar);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.home-destaque-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 22px;
+    padding-top: 16px;
+
+    border-top: 1px solid #D4C2A6;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.85rem;
+}
+
+.home-destaque-rodape span:last-child {
+    color: var(--cor-vermelho);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.home-criterio-ranking {
+    margin: 25px 0 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+/* ========================================
+   RESULTADOS DA BUSCA
+   ======================================== */
+
+.home-resultados-lista {
+    max-width: 850px;
+}
+
+.home-resultados-lista .servico-card {
+    padding: 23px 12px;
+}
+
+.home-resultados-lista .servico-card:first-child {
+    border-top: 1px solid var(--cor-borda);
+}
+
+.home-mensagem {
+    padding: 14px 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+}
+
+.home-erro {
+    color: var(--cor-vermelho);
+}
+
+.home-estado-vazio {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    max-width: 780px;
+    padding: 28px;
+
+    background: #FFF8EB;
+    border: 1px solid #BDA686;
+    border-radius: 10px;
+}
+
+.home-estado-vazio > span {
+    flex-shrink: 0;
+
+    color: var(--cor-ambar);
+    font-size: 2.3rem;
+    line-height: 1;
+}
+
+.home-estado-vazio h3 {
+    margin: 0 0 10px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.home-estado-vazio p {
+    margin: 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    line-height: 1.7;
+}
+
+.home-estado-vazio a {
+    display: inline-block;
+    margin-top: 17px;
+
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-weight: 700;
+}
+
+/* ========================================
+   PARTICIPE DO GUIA
+   ======================================== */
+
+.home-participe {
+    padding-bottom: 80px;
+}
+
+.home-participe-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 35px;
+
+    padding: 45px 50px;
+
+    background: #E8D9B8;
+    border: 2px solid #3B2A1E;
+    border-radius: 14px;
+
+    box-shadow: 5px 5px 0 #3B2A1E;
+}
+
+.home-participe-conteudo > div {
+    max-width: 680px;
+}
+
+.home-participe h2 {
+    max-width: 660px;
+}
+
+.home-participe p {
+    margin-bottom: 27px;
+}
+
+.home-participe-ornamento {
+    color: var(--cor-ambar);
+
+    font-family: Georgia, serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 1;
+}
+
+/* ========================================
+   EXPLORE O CATÁLOGO
+   ======================================== */
+
+.home-explorar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+
+    padding-top: 45px;
+    padding-bottom: 105px;
+
+    border-top: 1px solid #BCA687;
+}
+
+.home-explorar > div {
+    max-width: 690px;
+}
+
+.home-link-explorar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    padding: 15px 23px;
+
+    color: #FFF8EB;
+    background: #3B2A1E;
+
+    border: 1px solid #3B2A1E;
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.home-link-explorar:hover {
+    background: var(--cor-vermelho);
+}
+
+/* ========================================
+   ACESSIBILIDADE
+   ======================================== */
+
+.home a:focus-visible,
+.home button:focus-visible {
+    outline: 3px solid var(--cor-ambar);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   DESKTOP — PRESERVAR COMPOSIÇÃO ORIGINAL
+   ======================================== */
+
+@media (min-width: 1101px) {
+    .home-coluna-texto {
+        transform: translateY(-80px);
+    }
+
+    .home-logo-imagem {
+        margin-bottom: -35px;
+    }
+
+    .home-slogan,
+    .home-descricao,
+    .home-hero .barra-busca,
+    .home-hero-acoes {
+        margin-left: 60px;
+    }
+
+    .home-slogan {
+        margin-bottom: 10px;
+    }
+
+    .home-descricao {
+        max-width: 500px;
+        margin-bottom: 22px;
+    }
+
+    .home-hero .barra-busca {
+        max-width: 460px;
+        width: calc(100% - 60px);
+    }
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 1100px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        min-height: auto;
+
+        padding: 42px 36px 170px;
+    }
+
+    .home-coluna-ilustracao {
+        justify-content: flex-end;
+        transform: none;
+    }
+
+    .home-lampiao {
+        max-width: 350px;
+        transform: none;
+    }
+
+    .home-destaques,
+    .home-participe,
+    .home-explorar {
+        width: calc(100% - 72px);
+    }
+
+    .home-destaques-grid {
+        gap: 16px;
+    }
+
+    .home-destaque-card {
+        padding: 20px;
+    }
+
+    .home-participe-conteudo {
+        padding: 35px;
+    }
+}
+
+/* ========================================
+   CELULARES
+   ======================================== */
 
 @media (max-width: 768px) {
+    .home-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        min-height: auto;
+        padding: 36px 20px 125px;
+    }
+
+    .home-coluna-texto {
+        width: 100%;
+        max-width: 100%;
+        transform: none;
+    }
+
+    .home-logo-imagem {
+        width: 100%;
+        max-width: 285px;
+        margin: 0 auto 28px;
+    }
+
     .home-slogan {
         font-size: 0.95rem;
         text-align: center;
@@ -292,43 +701,114 @@
 
     .home-descricao {
         max-width: 100%;
+        margin-bottom: 23px;
+
         font-size: 1.1rem;
         line-height: 1.55;
         text-align: center;
     }
+
+    .home-hero .barra-busca {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0;
+    }
+
+    .home-hero-acoes {
+        justify-content: center;
+    }
+
+    .home-coluna-ilustracao {
+        width: 100%;
+        margin: 28px 0 -56px;
+
+        justify-content: center;
+        transform: none;
+    }
+
+    .home-lampiao {
+        width: min(82vw, 265px);
+        max-width: none;
+        height: auto;
+        transform: none;
+    }
+
+    .home-faixas {
+        height: 125px;
+    }
+
+    .home-destaques,
+    .home-participe,
+    .home-explorar {
+        width: auto;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .home-destaques {
+        padding-top: 52px;
+        padding-bottom: 60px;
+    }
+
+    .home-destaques-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .home-destaque-card {
+        min-height: 0;
+        padding: 23px;
+    }
+
+    .home-secao-cabecalho {
+        align-items: flex-start;
+    }
+
+    .home-participe {
+        padding-bottom: 60px;
+    }
+
+    .home-participe-conteudo {
+        padding: 28px 24px;
+    }
+
+    .home-participe-ornamento {
+        display: none;
+    }
+
+    .home-explorar {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding-top: 37px;
+        padding-bottom: 75px;
+    }
 }
 
-
-/* Refinamento do alinhamento da Home - Desktop */
-
-@media (min-width: 1101px) {
-
-    /* Reduz o espaço visual abaixo da logo */
-    .home-logo-imagem {
-        margin-bottom: -35px;
+@media (max-width: 480px) {
+    .home-hero-acoes {
+        flex-direction: column;
     }
 
-    /* Alinha os elementos à tipografia da logo */
-    .home-slogan,
-    .home-descricao,
-    .home-hero .barra-busca {
-        margin-left: 60px;
+    .home-hero-acoes a {
+        width: 100%;
     }
 
-    /* Aproxima o slogan da descrição */
-    .home-slogan {
-        margin-bottom: 10px;
+    .home-destaque-nota > strong {
+        width: 66px;
+        height: 66px;
+        font-size: 1.5rem;
     }
 
-    /* Aproxima a descrição da busca */
-    .home-descricao {
-        max-width: 500px;
-        margin-bottom: 22px;
+    .home-estado-vazio {
+        padding: 21px;
+        gap: 13px;
     }
+}
 
-    /* Mantém a busca proporcional à logo */
-    .home-hero .barra-busca {
-        width: 100% - 60px;
-        max-width: 460px;
+@media (prefers-reduced-motion: reduce) {
+    .home a,
+    .home-destaque-card {
+        transition: none;
     }
 }
