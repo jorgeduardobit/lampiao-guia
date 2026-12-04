@@ -1,0 +1,320 @@
+
+/* ========================================
+   MINHAS AVALIAÇÕES — LAMPIÃO GUIA
+   ======================================== */
+
+.minhas-avaliacoes-contador {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 8px 0 18px;
+}
+
+.minhas-avaliacoes-contador strong {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.minhas-avaliacoes-contador span {
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.88rem;
+}
+
+.minhas-avaliacoes-atalho {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.minhas-avaliacoes-atalho:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ========================================
+   HISTÓRICO
+   ======================================== */
+
+.minhas-avaliacoes-historico {
+    grid-column: 1 / -1;
+
+    min-width: 0;
+    margin-top: 18px;
+    scroll-margin-top: 30px;
+}
+
+.minhas-avaliacoes-cabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.minhas-avaliacoes-cabecalho h3 {
+    margin: 0;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+}
+
+.minhas-avaliacoes-total {
+    padding: 9px 16px;
+
+    color: var(--cor-texto);
+    background: #E8D9B8;
+
+    border: 1px solid #B69A78;
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.minhas-avaliacoes-mensagem {
+    font-family: var(--fonte-texto);
+    line-height: 1.7;
+}
+
+/* ========================================
+   HISTÓRICO VAZIO
+   ======================================== */
+
+.minhas-avaliacoes-vazio {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 28px;
+
+    background: #FFF8EB;
+    border: 1px solid #B69A78;
+    border-radius: 12px;
+}
+
+.minhas-avaliacoes-vazio > span {
+    color: var(--cor-ambar);
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.minhas-avaliacoes-vazio h4 {
+    margin: 0 0 10px;
+
+    font-family: var(--fonte-titulo);
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.minhas-avaliacoes-vazio p {
+    max-width: 650px;
+    margin: 0 0 18px;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+.minhas-avaliacoes-vazio a {
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.minhas-avaliacoes-vazio a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   LISTA DE RELATOS
+   ======================================== */
+
+.minhas-avaliacoes-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.minhas-avaliacoes-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 26px 28px;
+
+    background: #FFF8EB;
+    border: 1px solid #9D8266;
+    border-radius: 12px;
+
+    box-shadow: 3px 3px 0 #6B4A2F;
+}
+
+.minhas-avaliacoes-item-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.minhas-avaliacoes-categoria {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.minhas-avaliacoes-item h4 {
+    margin: 0;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.minhas-avaliacoes-item time {
+    flex-shrink: 0;
+
+    color: var(--cor-borda);
+    font-family: var(--fonte-texto);
+    font-size: 0.76rem;
+    white-space: nowrap;
+}
+
+/* ========================================
+   NOTA E ANONIMATO
+   ======================================== */
+
+.minhas-avaliacoes-nota {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+
+    margin: 20px 0;
+    padding-bottom: 19px;
+
+    border-bottom: 1px solid #DCC9AA;
+}
+
+.minhas-avaliacoes-estrelas {
+    color: var(--cor-ambar);
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.minhas-avaliacoes-nota strong {
+    color: var(--cor-texto);
+    font-family: var(--fonte-destaque);
+    font-size: 0.95rem;
+}
+
+.minhas-avaliacoes-nota small {
+    color: var(--cor-borda);
+    font-size: 0.77rem;
+    font-weight: 400;
+}
+
+.minhas-avaliacoes-anonimato {
+    padding: 7px 11px;
+
+    color: var(--cor-borda);
+    background: #F3E9D2;
+    border-radius: 999px;
+
+    font-family: var(--fonte-destaque);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   COMENTÁRIO E LINK
+   ======================================== */
+
+.minhas-avaliacoes-comentario {
+    margin: 0 0 22px;
+
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 0.93rem;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.minhas-avaliacoes-link {
+    display: inline-flex;
+    align-self: flex-start;
+
+    margin-top: auto;
+    padding: 10px 0;
+
+    color: var(--cor-vermelho);
+    font-family: var(--fonte-destaque);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.minhas-avaliacoes-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 850px) {
+    .minhas-avaliacoes-lista {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .minhas-avaliacoes-item {
+        padding: 22px 19px;
+    }
+
+    .minhas-avaliacoes-item-topo {
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .minhas-avaliacoes-vazio {
+        padding: 22px 18px;
+        gap: 13px;
+    }
+
+    .minhas-avaliacoes-vazio > span {
+        font-size: 1.8rem;
+    }
+}
+
+.minhas-avaliacoes-historico {
+    order: 1;
+}

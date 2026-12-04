@@ -33,6 +33,11 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers("/auth/me").authenticated()
+                
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/avaliacoes/minhas"
+                ).authenticated()
 
                 .requestMatchers(
                     HttpMethod.POST,
@@ -47,6 +52,11 @@ public class SecurityConfig {
                 .requestMatchers(
                     HttpMethod.DELETE,
                     "/avaliacoes/**"
+                ).authenticated()
+
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/servicos/minhas-sugestoes"
                 ).authenticated()
 
                 .anyRequest().permitAll()

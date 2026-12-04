@@ -12,6 +12,8 @@ import com.lampiaoguia.backend.model.Servico;
 import com.lampiaoguia.backend.model.StatusServicoEnum;
 import com.lampiaoguia.backend.repository.ServicoRepository;
 
+import com.lampiaoguia.backend.dto.MinhaSugestaoDTO;
+
 @Service
 public class ServicoService {
 
@@ -72,6 +74,25 @@ public class ServicoService {
             categoriaFiltro
         );
     }
+
+    //READ: estabelecimentos enviados pelo usuário logado
+    public List<MinhaSugestaoDTO> listarMinhasSugestoes(
+        Integer usuarioId) {
+
+            return repository
+            .findByCriadoPorOrderByDataCriacaoDesc(usuarioId)
+            .stream()
+            .map(servico -> new MinhaSugestaoDTO(
+                servico.getId(),
+                servico.getNome(),
+                servico.getCategoria(),
+                servico.getCidade(),
+                servico.getEstado(),
+                servico.getStatus(),
+                servico.getDataCriacao()
+            ))
+            .toList();
+        }
 
     // READ: lista estabelecimentos pendentes de moderação.
     public List<Servico> listarPendentes() {

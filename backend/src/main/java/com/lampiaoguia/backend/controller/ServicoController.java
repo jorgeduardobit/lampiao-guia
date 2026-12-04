@@ -17,6 +17,11 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import com.lampiaoguia.backend.model.Servico;
 import com.lampiaoguia.backend.service.ServicoService;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+
+import com.lampiaoguia.backend.dto.MinhaSugestaoDTO;
+
 @RestController
 @RequestMapping("/servicos")
 public class ServicoController {
@@ -27,7 +32,18 @@ public class ServicoController {
 		this.service = service;
 	}
 	
-	
+	// GET: sugestões do usuário autenticado
+    @GetMapping("/minhas-sugestoes")
+    public List<MinhaSugestaoDTO> minhasSugestoes(
+            @AuthenticationPrincipal Jwt jwt) {
+
+        Integer usuarioId = Integer.valueOf(
+            jwt.getSubject()
+        );
+
+        return service.listarMinhasSugestoes(usuarioId);
+    }
+
     @GetMapping
     public List<Servico> listar(
             @RequestParam(required = false) String nome,

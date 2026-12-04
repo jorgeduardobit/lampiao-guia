@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-
+import MinhasAvaliacoes from '../components/MinhasAvaliacoes';
 import EditarPerfil from '../components/EditarPerfil';
 
 import './MeuPerfil.css';
@@ -373,25 +373,10 @@ function MeuPerfil({
 
                             <div className="perfil-contribuicoes-grid">
 
-                                <article className="perfil-contribuicao-card">
-                                    <div className="perfil-contribuicao-ilustracao">
-                                        <IconeAvaliacao />
-                                    </div>
-
-                                    <div className="perfil-contribuicao-texto">
-                                        <h3>Minhas avaliações</h3>
-
-                                        <p>
-                                            Consulte suas experiências
-                                            publicadas e acompanhe
-                                            seus relatos no guia.
-                                        </p>
-
-                                        <span className="perfil-em-breve">
-                                            Histórico em desenvolvimento
-                                        </span>
-                                    </div>
-                                </article>
+                                <MinhasAvaliacoes
+                                    token={usuario.token}
+                                    ilustracao={<IconeAvaliacao />}
+                                />
 
                                 <article className="perfil-contribuicao-card">
                                     <div className="perfil-contribuicao-ilustracao">

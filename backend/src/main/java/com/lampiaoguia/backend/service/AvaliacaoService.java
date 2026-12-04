@@ -17,6 +17,7 @@ import com.lampiaoguia.backend.model.Usuario;
 import com.lampiaoguia.backend.repository.AvaliacaoRepository;
 import com.lampiaoguia.backend.repository.ServicoRepository;
 import com.lampiaoguia.backend.repository.UsuarioRepository;
+import com.lampiaoguia.backend.dto.MinhaAvaliacaoDTO;
 
 @Service
 public class AvaliacaoService {
@@ -195,6 +196,49 @@ public class AvaliacaoService {
         verificarAutor(avaliacao, usuarioId);
 
         repository.delete(avaliacao);
+    }
+
+    // READ: avaliações do usuário autenticado
+    public List<MinhaAvaliacaoDTO> listarMinhasAvaliacoes(
+            Integer usuarioId) {
+
+        return repository
+            .findByUsuarioIdOrderByDataAvaliacaoDesc(usuarioId)
+            .stream()
+            .map(avaliacao -> {
+
+                String nomeServico = servicoRepository
+                    .findById(avaliacao.getServicoId())
+                    .map(Servico::getNome)
+                    .orElse("Estabelecimento indisponível");
+
+                double soma =
+                    avaliacao.getNotaIdentidadeGenero() +
+                    avaliacao.getNotaNaoDiscriminacao() +
+                    avaliacao.getNotaInclusao() +
+                    avaliacao.getNotaAcolhimento() +
+                    avaliacao.getNotaAtencaoResolucao();
+
+                double mediaGeral = arredondar(soma / 5.0);
+
+                return new MinhaAvaliacaoDTO(
+                    avaliacao.getId(),
+                    avaliacao.getServicoId(),
+                    nomeServico,
+                    !Boolean.FALSE.equals(
+                        avaliacao.getAnonima()
+                    ),
+                    avaliacao.getComentario(),
+                    avaliacao.getNotaIdentidadeGenero(),
+                    avaliacao.getNotaNaoDiscriminacao(),
+                    avaliacao.getNotaInclusao(),
+                    avaliacao.getNotaAcolhimento(),
+                    avaliacao.getNotaAtencaoResolucao(),
+                    mediaGeral,
+                    avaliacao.getDataAvaliacao()
+                );
+            })
+            .toList();
     }
 
     // READ: médias das avaliações

@@ -15,6 +15,10 @@ public interface ServicoRepository
 
     List<Servico> findByStatus(StatusServicoEnum status);
 
+    List<Servico> findByCriadoPorOrderByDataCriacaoDesc(
+        Integer ususarioId
+    );
+
     @Query("""
         SELECT s
         FROM Servico s

@@ -20,6 +20,8 @@ import com.lampiaoguia.backend.dto.MediaAvaliacoesDTO;
 import com.lampiaoguia.backend.model.Avaliacao;
 import com.lampiaoguia.backend.service.AvaliacaoService;
 
+import com.lampiaoguia.backend.dto.MinhaAvaliacaoDTO;
+
 @RestController
 public class AvaliacaoController {
 
@@ -27,6 +29,20 @@ public class AvaliacaoController {
 
     public AvaliacaoController(AvaliacaoService service) {
         this.service = service;
+    }
+
+    // Avaliações do usuário autenticado
+    @GetMapping("/avaliacoes/minhas")
+    public List<MinhaAvaliacaoDTO> minhasAvaliacoes(
+            @AuthenticationPrincipal Jwt jwt) {
+
+        Integer usuarioId = Integer.valueOf(
+            jwt.getSubject()
+        );
+
+        return service.listarMinhasAvaliacoes(
+            usuarioId
+        );
     }
 
     // Lista pública com identificação de autoria opcional
