@@ -1,4 +1,4 @@
-
+import MinhasSugestoes from '../components/MinhasSugestoes';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import MinhasAvaliacoes from '../components/MinhasAvaliacoes';
@@ -378,25 +378,10 @@ function MeuPerfil({
                                     ilustracao={<IconeAvaliacao />}
                                 />
 
-                                <article className="perfil-contribuicao-card">
-                                    <div className="perfil-contribuicao-ilustracao">
-                                        <IconeSugestao />
-                                    </div>
-
-                                    <div className="perfil-contribuicao-texto">
-                                        <h3>Minhas sugestões</h3>
-
-                                        <p>
-                                            Acompanhe os estabelecimentos
-                                            que você indicou para
-                                            a comunidade.
-                                        </p>
-
-                                        <span className="perfil-em-breve">
-                                            Acompanhamento em desenvolvimento
-                                        </span>
-                                    </div>
-                                </article>
+                                <MinhasSugestoes
+                                    token={usuario.token}
+                                    ilustracao={<IconeSugestao />}
+                                />
 
                             </div>
 

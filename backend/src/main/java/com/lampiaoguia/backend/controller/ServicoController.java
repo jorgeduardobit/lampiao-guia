@@ -64,9 +64,12 @@ public class ServicoController {
 	}
 	@PostMapping("/sugestoes")
 	@ResponseStatus(HttpStatus.CREATED)
-	public Servico sugerir(@RequestBody Servico servico, @RequestParam Integer usuarioId) {
-		return service.sugerir(servico,  usuarioId);
-	}
+	public Servico sugerir(
+		@RequestBody Servico servico,
+		@AuthenticationPrincipal Jwt jwt) {
+			Integer usuarioId = Integer.valueOf(jwt.getSubject());
+			return service.sugerir(servico, usuarioId);
+			}
 	
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)

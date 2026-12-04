@@ -33,7 +33,11 @@ function SugerirServico({ usuario }) {
     async function enviarSugestao(evento) {
         evento.preventDefault();
 
-        if (!usuario) return;
+        if (!usuario?.token) {
+            setSucesso('');
+            setErro('Faça login novamente para enviar sua sugestão.');
+            return;
+        }
 
         setEnviando(true);
         setErro('');
@@ -41,11 +45,12 @@ function SugerirServico({ usuario }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/sugestoes?usuarioId=${usuario.id}`,
+                'http://localhost:8080/servicos/sugestoes',
                 {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json'
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${usuario.token}`
                     },
                     body: JSON.stringify({
                         nome: dados.nome.trim(),
@@ -54,9 +59,14 @@ function SugerirServico({ usuario }) {
                         estado: dados.estado.trim(),
                         endereco: dados.endereco.trim(),
                         descricao: dados.descricao.trim()
-                    })
+                     })
                 }
             );
+
+            if (resposta.status === 401) {
+                setErro('Sua sessão expirou. Faça login novamente para enviar a sugestão.');
+                return;
+            }
 
             if (!resposta.ok) {
                 throw new Error('Erro ao cadastrar sugestão');

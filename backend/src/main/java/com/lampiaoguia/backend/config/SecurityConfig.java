@@ -59,6 +59,11 @@ public class SecurityConfig {
                     "/servicos/minhas-sugestoes"
                 ).authenticated()
 
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/servicos/sugestoes"
+                ).authenticated()
+
                 .anyRequest().permitAll()
             )
 
