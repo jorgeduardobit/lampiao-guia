@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { CATEGORIAS_SERVICO } from '../constants/categorias';
@@ -13,6 +12,52 @@ const dadosIniciais = {
     descricao: ''
 };
 
+const coresDasFaixas = [
+    '#E84B3A',
+    '#F47A20',
+    '#F5C443',
+    '#3D8A56',
+    '#2E80C6',
+    '#7D2B8C'
+];
+
+function CabecalhoSugestao() {
+    return (
+        <header className="sugestao-abertura">
+            <div className="sugestao-abertura-conteudo">
+                <div>
+                    <h1>Sugira um estabelecimento</h1>
+
+                    <p>
+                        Conhece um lugar que deveria fazer parte do Lampião Guia?
+                        Compartilhe sua indicação com a comunidade.
+                    </p>
+                </div>
+
+                <img src="/images/raio-lampiao-guia.png" alt="" />
+            </div>
+
+            <svg
+                className="sugestao-faixas"
+                viewBox="0 0 1440 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                {coresDasFaixas.map((cor, indice) => (
+                    <path
+                        key={cor}
+                        d="M-20 26 C240 -12 500 55 740 30 S1210 4 1460 31"
+                        transform={`translate(0 ${indice * 8})`}
+                        fill="none"
+                        stroke={cor}
+                        strokeWidth="8"
+                    />
+                ))}
+            </svg>
+        </header>
+    );
+}
+
 function SugerirServico({ usuario }) {
     const [dados, setDados] = useState(dadosIniciais);
     const [enviando, setEnviando] = useState(false);
@@ -24,9 +69,7 @@ function SugerirServico({ usuario }) {
 
         setDados((anteriores) => ({
             ...anteriores,
-            [name]: name === 'estado'
-                ? value.toUpperCase()
-                : value
+            [name]: name === 'estado' ? value.toUpperCase() : value
         }));
     }
 
@@ -59,12 +102,14 @@ function SugerirServico({ usuario }) {
                         estado: dados.estado.trim(),
                         endereco: dados.endereco.trim(),
                         descricao: dados.descricao.trim()
-                     })
+                    })
                 }
             );
 
             if (resposta.status === 401) {
-                setErro('Sua sessão expirou. Faça login novamente para enviar a sugestão.');
+                setErro(
+                    'Sua sessão expirou. Faça login novamente para enviar a sugestão.'
+                );
                 return;
             }
 
@@ -73,12 +118,9 @@ function SugerirServico({ usuario }) {
             }
 
             setSucesso(
-                'Sugestão enviada com sucesso! ' +
-                'O estabelecimento aguardará aprovação.'
+                'Sugestão enviada com sucesso! O estabelecimento aguardará aprovação.'
             );
-
             setDados(dadosIniciais);
-
         } catch {
             setErro('Não foi possível enviar sua sugestão.');
         } finally {
@@ -89,16 +131,14 @@ function SugerirServico({ usuario }) {
     if (!usuario) {
         return (
             <main className="sugestao-pagina">
+                <CabecalhoSugestao />
+
                 <section className="sugestao-container">
-                    <h1>Sugira um estabelecimento</h1>
                     <p>
-                        Você precisa entrar na sua conta
-                        para enviar uma sugestão.
+                        Você precisa entrar na sua conta para enviar uma sugestão.
                     </p>
-                    <Link
-                        to="/login"
-                        className="sugestao-link-login"
-                    >
+
+                    <Link to="/login" className="sugestao-link-login">
                         Entrar na minha conta
                     </Link>
                 </section>
@@ -108,33 +148,28 @@ function SugerirServico({ usuario }) {
 
     return (
         <main className="sugestao-pagina">
-            <section className="sugestao-container">
-                <h1>Sugira um estabelecimento</h1>
+            <CabecalhoSugestao />
 
-                <p>
-                    Conhece um lugar que deveria fazer parte
-                    do Lampião Guia? Compartilhe sua sugestão!
-                </p>
+            <section
+                className="sugestao-container"
+                aria-labelledby="titulo-dados-estabelecimento"
+            >
+                <h2 id="titulo-dados-estabelecimento">
+                    Dados do estabelecimento
+                </h2>
 
                 <p className="sugestao-legenda">
-                    <span
-                        className="campo-obrigatorio"
-                        aria-hidden="true"
-                    >
+                    <span className="campo-obrigatorio" aria-hidden="true">
                         *
                     </span>
                     {' '}Campos obrigatórios
                 </p>
 
                 <form onSubmit={enviarSugestao}>
-
                     <div className="sugestao-campo">
                         <label htmlFor="nome">
                             Nome
-                            <span
-                                className="campo-obrigatorio"
-                                aria-hidden="true"
-                            >
+                            <span className="campo-obrigatorio" aria-hidden="true">
                                 {' '}*
                             </span>
                         </label>
@@ -150,14 +185,10 @@ function SugerirServico({ usuario }) {
                         />
                     </div>
 
-                    {/* Categoria com opções padronizadas */}
                     <div className="sugestao-campo">
                         <label htmlFor="categoria">
                             Categoria
-                            <span
-                                className="campo-obrigatorio"
-                                aria-hidden="true"
-                            >
+                            <span className="campo-obrigatorio" aria-hidden="true">
                                 {' '}*
                             </span>
                         </label>
@@ -169,15 +200,10 @@ function SugerirServico({ usuario }) {
                             onChange={alterarCampo}
                             required
                         >
-                            <option value="">
-                                Selecione uma categoria
-                            </option>
+                            <option value="">Selecione uma categoria</option>
 
                             {CATEGORIAS_SERVICO.map((categoria) => (
-                                <option
-                                    key={categoria}
-                                    value={categoria}
-                                >
+                                <option key={categoria} value={categoria}>
                                     {categoria}
                                 </option>
                             ))}
@@ -187,10 +213,7 @@ function SugerirServico({ usuario }) {
                     <div className="sugestao-campo">
                         <label htmlFor="cidade">
                             Cidade
-                            <span
-                                className="campo-obrigatorio"
-                                aria-hidden="true"
-                            >
+                            <span className="campo-obrigatorio" aria-hidden="true">
                                 {' '}*
                             </span>
                         </label>
@@ -209,10 +232,7 @@ function SugerirServico({ usuario }) {
                     <div className="sugestao-campo">
                         <label htmlFor="estado">
                             Estado (UF)
-                            <span
-                                className="campo-obrigatorio"
-                                aria-hidden="true"
-                            >
+                            <span className="campo-obrigatorio" aria-hidden="true">
                                 {' '}*
                             </span>
                         </label>
@@ -223,17 +243,15 @@ function SugerirServico({ usuario }) {
                             type="text"
                             value={dados.estado}
                             onChange={alterarCampo}
-                            maxLength={2}
                             minLength={2}
+                            maxLength={2}
                             pattern="[A-Za-z]{2}"
                             required
                         />
                     </div>
 
                     <div className="sugestao-campo">
-                        <label htmlFor="endereco">
-                            Endereço (opcional)
-                        </label>
+                        <label htmlFor="endereco">Endereço (opcional)</label>
 
                         <input
                             id="endereco"
@@ -246,9 +264,7 @@ function SugerirServico({ usuario }) {
                     </div>
 
                     <div className="sugestao-campo">
-                        <label htmlFor="descricao">
-                            Descrição (opcional)
-                        </label>
+                        <label htmlFor="descricao">Descrição (opcional)</label>
 
                         <textarea
                             id="descricao"
@@ -272,11 +288,8 @@ function SugerirServico({ usuario }) {
                     )}
 
                     <button type="submit" disabled={enviando}>
-                        {enviando
-                            ? 'Enviando...'
-                            : 'Enviar sugestão'}
+                        {enviando ? 'Enviando...' : 'Enviar sugestão'}
                     </button>
-
                 </form>
             </section>
         </main>
