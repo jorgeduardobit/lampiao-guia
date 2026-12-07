@@ -22,6 +22,8 @@ import org.springframework.security.oauth2.jwt.Jwt;
 
 import com.lampiaoguia.backend.dto.MinhaSugestaoDTO;
 
+import org.springframework.web.server.ResponseStatusException;
+
 @RestController
 @RequestMapping("/servicos")
 public class ServicoController {
@@ -57,6 +59,18 @@ public class ServicoController {
 	public List<Servico> listarPendentes() {
 		return service.listarPendentes();
 	}
+
+	@GetMapping("/arquivados")
+	public List<Servico> listarArquivados(@AuthenticationPrincipal Jwt jwt) {
+    if (!"admin".equals(jwt.getClaimAsString("perfil"))) {
+        throw new ResponseStatusException(
+            HttpStatus.FORBIDDEN,
+            "Apenas administradores podem consultar os arquivados."
+        );
+    }
+
+    return service.listarArquivados();
+}
 	
 	@GetMapping("/{id}")
 	public Servico buscar(@PathVariable Integer id) {

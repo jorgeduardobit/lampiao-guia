@@ -101,6 +101,10 @@ public class ServicoService {
         );
     }
 
+    public List<Servico> listarArquivados() {
+    return repository.findByStatus(StatusServicoEnum.arquivado);
+    }
+
     // READ: busca um estabelecimento pelo ID.
     public Servico buscarPorId(Integer id) {
         return repository.findById(id)

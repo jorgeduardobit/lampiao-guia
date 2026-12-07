@@ -64,6 +64,11 @@ public class SecurityConfig {
                     "/servicos/sugestoes"
                 ).authenticated()
 
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/servicos/arquivados"
+                ).authenticated()
+                
                 .anyRequest().permitAll()
             )
 
