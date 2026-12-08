@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 
@@ -50,7 +51,7 @@ function ResumoAvaliacoes({ servicoId }) {
         setResumo(null);
 
         fetch(
-            `http://localhost:8080/servicos/${servicoId}/avaliacoes/media`,
+            `${API_BASE_URL}/servicos/${servicoId}/avaliacoes/media`,
             { signal: controller.signal }
         )
             .then((resposta) => {

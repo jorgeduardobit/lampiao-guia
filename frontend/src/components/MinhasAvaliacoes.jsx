@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -34,7 +35,7 @@ function MinhasAvaliacoes({ token, ilustracao }) {
 
             try {
                 const resposta = await fetch(
-                    'http://localhost:8080/avaliacoes/minhas',
+                    `${API_BASE_URL}/avaliacoes/minhas`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`

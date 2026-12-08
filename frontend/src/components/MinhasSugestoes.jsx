@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import './MinhasAvaliacoes.css';
@@ -29,7 +30,7 @@ export default function MinhasSugestoes({ token, ilustracao }) {
 
             try {
                 const resposta = await fetch(
-                    'http://localhost:8080/servicos/minhas-sugestoes',
+                    `${API_BASE_URL}/servicos/minhas-sugestoes`,
                     {
                         headers: { Authorization: `Bearer ${token}` },
                         signal: controller.signal

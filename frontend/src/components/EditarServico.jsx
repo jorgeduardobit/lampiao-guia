@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useState } from 'react';
 import { CATEGORIAS_SERVICO } from '../constants/categorias';
@@ -45,7 +46,7 @@ function EditarServico({ servico, onSalvo, onCancelar }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/${servico.id}`,
+                `${API_BASE_URL}/servicos/${servico.id}`,
                 {
                     method: 'PUT',
                     headers: {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useState } from 'react';
 
@@ -68,7 +69,7 @@ function EditorAvaliacao({
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/avaliacoes/${avaliacao.id}`,
+                `${API_BASE_URL}/avaliacoes/${avaliacao.id}`,
                 {
                     method: 'PUT',
                     headers: {

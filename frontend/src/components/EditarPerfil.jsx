@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useState } from 'react';
 
@@ -21,7 +22,7 @@ function EditarPerfil({ perfil, onSalvo, onCancelar }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/usuarios/${perfil.id}`,
+                `${API_BASE_URL}/usuarios/${perfil.id}`,
                 {
                     method: 'PUT',
                     headers: {

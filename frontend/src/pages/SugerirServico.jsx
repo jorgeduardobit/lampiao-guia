@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { CATEGORIAS_SERVICO } from '../constants/categorias';
@@ -88,7 +89,7 @@ function SugerirServico({ usuario }) {
 
         try {
             const resposta = await fetch(
-                'http://localhost:8080/servicos/sugestoes',
+                `${API_BASE_URL}/servicos/sugestoes`,
                 {
                     method: 'POST',
                     headers: {

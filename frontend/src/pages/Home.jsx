@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -7,7 +8,7 @@ import ServicoCard from '../components/ServicoCard';
 
 import './Home.css';
 
-const API = 'http://localhost:8080';
+const API = API_BASE_URL;
 
 const MINIMO_AVALIACOES = 2;
 const LIMITE_DESTAQUES = 3;

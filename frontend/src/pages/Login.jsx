@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
@@ -23,7 +24,7 @@ function Login({ usuario, onLogin, onLogout }) {
 
         try {
             const resposta = await fetch(
-                'http://localhost:8080/auth/login',
+                `${API_BASE_URL}/auth/login`,
                 {
                     method: 'POST',
                     headers: {

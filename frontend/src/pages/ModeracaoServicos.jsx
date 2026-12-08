@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import './ModeracaoServicos.css';
@@ -16,7 +17,7 @@ function ModeracaoServicos({ usuario }) {
 
         const controller = new AbortController();
 
-        fetch('http://localhost:8080/servicos/pendentes', {
+        fetch(`${API_BASE_URL}/servicos/pendentes`, {
             signal: controller.signal
         })
             .then((resposta) => {
@@ -56,7 +57,7 @@ function ModeracaoServicos({ usuario }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/${servicoId}/${decisao}?adminId=${usuario.id}`,
+                `${API_BASE_URL}/servicos/${servicoId}/${decisao}?adminId=${usuario.id}`,
                 { method: 'PATCH' }
             );
 

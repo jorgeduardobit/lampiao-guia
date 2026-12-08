@@ -1,8 +1,8 @@
-
 package com.lampiaoguia.backend.config;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -19,6 +19,9 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @Configuration
 public class SecurityConfig {
 
+    @Value("${cors.allowed-origins}")
+    private String allowedOrigins;
+
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
@@ -33,7 +36,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
 
                 .requestMatchers("/auth/me").authenticated()
-                
+
                 .requestMatchers(
                     HttpMethod.GET,
                     "/avaliacoes/minhas"
@@ -68,7 +71,7 @@ public class SecurityConfig {
                     HttpMethod.GET,
                     "/servicos/arquivados"
                 ).authenticated()
-                
+
                 .anyRequest().permitAll()
             )
 
@@ -84,10 +87,10 @@ public class SecurityConfig {
 
         CorsConfiguration config = new CorsConfiguration();
 
-        config.setAllowedOrigins(List.of(
-            "http://localhost:5173",
-            "http://localhost:3000"
-        ));
+        // Utiliza as origens definidas nas configurações do ambiente
+        config.setAllowedOrigins(
+            List.of(allowedOrigins.split(","))
+        );
 
         config.setAllowedMethods(List.of(
             "GET",

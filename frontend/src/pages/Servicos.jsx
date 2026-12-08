@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -43,8 +44,8 @@ function Servicos() {
         const consulta = parametros.toString();
 
         const url = consulta
-            ? `http://localhost:8080/servicos?${consulta}`
-            : 'http://localhost:8080/servicos';
+            ? `${API_BASE_URL}/servicos?${consulta}`
+            : `${API_BASE_URL}/servicos`;
 
         fetch(url, { signal: controller.signal })
             .then((resposta) => {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -56,7 +57,7 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
         const controller = new AbortController();
 
         fetch(
-            `http://localhost:8080/servicos/${servicoId}/avaliacoes`,
+            `${API_BASE_URL}/servicos/${servicoId}/avaliacoes`,
             {
                 signal: controller.signal,
                 headers: {
@@ -120,7 +121,7 @@ function FormularioAvaliacao({ servicoId, usuario, onPublicada }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/${servicoId}/avaliacoes`,
+                `${API_BASE_URL}/servicos/${servicoId}/avaliacoes`,
                 {
                     method: 'POST',
                     headers: {

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -32,7 +33,7 @@ function DetalhesServico({ usuario }) {
         setErro('');
         setServico(null);
 
-        fetch(`http://localhost:8080/servicos/${id}`, {
+        fetch(`${API_BASE_URL}/servicos/${id}`, {
             signal: controller.signal
         })
             .then((resposta) => {
@@ -73,7 +74,7 @@ function DetalhesServico({ usuario }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/servicos/${id}/arquivar?adminId=${usuario.id}`,
+                `${API_BASE_URL}/servicos/${id}/arquivar?adminId=${usuario.id}`,
                 {
                     method: 'PATCH'
                 }

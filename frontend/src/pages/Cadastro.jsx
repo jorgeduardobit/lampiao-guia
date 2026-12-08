@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -24,7 +25,7 @@ function Cadastro() {
 
         try {
             const resposta = await fetch(
-                'http://localhost:8080/usuarios',
+                `${API_BASE_URL}/usuarios`,
                 {
                     method: 'POST',
                     headers: {

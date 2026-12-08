@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 import MinhasSugestoes from '../components/MinhasSugestoes';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -137,7 +138,7 @@ function MeuPerfil({
         setErro('');
         setDadosPerfil(null);
 
-        fetch(`http://localhost:8080/usuarios/${usuario.id}`, {
+        fetch(`${API_BASE_URL}/usuarios/${usuario.id}`, {
             signal: controller.signal
         })
             .then((resposta) => {
@@ -190,7 +191,7 @@ function MeuPerfil({
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/usuarios/${usuario.id}`,
+                `${API_BASE_URL}/usuarios/${usuario.id}`,
                 { method: 'DELETE' }
             );
 

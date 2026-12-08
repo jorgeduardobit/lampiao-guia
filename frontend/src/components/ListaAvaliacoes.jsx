@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/api';
 
 import { useEffect, useState } from 'react';
 import EditorAvaliacao from './EditorAvaliacao';
@@ -23,7 +24,7 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
             : {};
 
         fetch(
-            `http://localhost:8080/servicos/${servicoId}/avaliacoes`,
+            `${API_BASE_URL}/servicos/${servicoId}/avaliacoes`,
             {
                 signal: controller.signal,
                 headers
@@ -70,7 +71,7 @@ function ListaAvaliacoes({ servicoId, usuario, onAlterada }) {
 
         try {
             const resposta = await fetch(
-                `http://localhost:8080/avaliacoes/${avaliacaoId}`,
+                `${API_BASE_URL}/avaliacoes/${avaliacaoId}`,
                 {
                     method: 'DELETE',
                     headers: {
